@@ -1,0 +1,1832 @@
+[
+  {
+    "id": 11,
+    "title": "Thermal Alert Auditor",
+    "difficulty": "Medium",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 10-11: Debugging and Boundary Testing",
+    "description": "A factory controller has a faulty alert rule that misses readings exactly on a threshold. Implement the corrected rule: print CRITICAL if temperature is at least 80 or pressure is at least 150. Otherwise print WARNING if temperature is at least 65 or pressure is at least 120. Otherwise print NORMAL. The higher priority status must be selected when more than one condition matches.",
+    "inputFormat": "Two integers: temperature pressure.",
+    "outputFormat": "CRITICAL, WARNING, or NORMAL",
+    "constraints": "-100 <= temperature <= 300\n0 <= pressure <= 500",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "80 100",
+        "explanation": "Temperature is exactly at the critical threshold.",
+        "expectedOutput": "CRITICAL",
+        "expected": "CRITICAL",
+        "output": "CRITICAL"
+      },
+      {
+        "input": "64 120",
+        "explanation": "Pressure meets the warning threshold, but neither critical condition is true.",
+        "expectedOutput": "WARNING",
+        "expected": "WARNING",
+        "output": "WARNING"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "64 119",
+        "expectedOutput": "NORMAL",
+        "expected": "NORMAL",
+        "output": "NORMAL"
+      },
+      {
+        "input": "64 150",
+        "expectedOutput": "CRITICAL",
+        "expected": "CRITICAL",
+        "output": "CRITICAL"
+      },
+      {
+        "input": "79 120",
+        "expectedOutput": "WARNING",
+        "expected": "WARNING",
+        "output": "WARNING"
+      },
+      {
+        "input": "80 150",
+        "expectedOutput": "CRITICAL",
+        "expected": "CRITICAL",
+        "output": "CRITICAL"
+      },
+      {
+        "input": "70 100",
+        "expectedOutput": "WARNING",
+        "expected": "WARNING",
+        "output": "WARNING"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Result Validation Auditor",
+    "difficulty": "Hard",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 10-11: Debugging, Validation, and Testing",
+    "description": "An exam-result auditor must detect invalid data before applying result rules. If any of three marks or the attendance percentage is outside 0-100, print INVALID. Otherwise, if any mark is below 40, print FAIL. Otherwise, print PASS only when the average mark is at least 60 and attendance is at least 75. Print REVIEW for every other valid result. Apply the checks in this priority order.",
+    "inputFormat": "Four integers: mark1 mark2 mark3 attendance.",
+    "outputFormat": "INVALID, FAIL, PASS, or REVIEW",
+    "constraints": "-100 <= each mark <= 200\n-100 <= attendance <= 200",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "50 65 70 80",
+        "explanation": "All marks are valid, none is below 40, the average is at least 60, and attendance is at least 75.",
+        "expectedOutput": "PASS",
+        "expected": "PASS",
+        "output": "PASS"
+      },
+      {
+        "input": "35 90 80 95",
+        "explanation": "All values are valid, but one mark is below 40.",
+        "expectedOutput": "FAIL",
+        "expected": "FAIL",
+        "output": "FAIL"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "-1 70 80 90",
+        "expectedOutput": "INVALID",
+        "expected": "INVALID",
+        "output": "INVALID"
+      },
+      {
+        "input": "70 70 70 74",
+        "expectedOutput": "REVIEW",
+        "expected": "REVIEW",
+        "output": "REVIEW"
+      },
+      {
+        "input": "40 60 80 75",
+        "expectedOutput": "PASS",
+        "expected": "PASS",
+        "output": "PASS"
+      },
+      {
+        "input": "39 100 100 100",
+        "expectedOutput": "FAIL",
+        "expected": "FAIL",
+        "output": "FAIL"
+      },
+      {
+        "input": "90 90 90 101",
+        "expectedOutput": "INVALID",
+        "expected": "INVALID",
+        "output": "INVALID"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Factory Shutdown Register",
+    "difficulty": "Easy",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 12: Bitwise Operators",
+    "description": "A factory controller receives a bitmask from four sensors. Bit 0 (value 1) means overheating, bit 1 (value 2) means high pressure, bit 2 (value 4) means a door is open, and bit 3 (value 8) means low battery. Print SHUTDOWN if overheating or high pressure is flagged. Otherwise print WARNING if the door is open or the battery is low. If none of these flags are set, print SAFE. Use bitwise operators to inspect the mask.",
+    "inputFormat": "One integer sensor_mask.",
+    "outputFormat": "SHUTDOWN, WARNING, or SAFE",
+    "constraints": "0 <= sensor_mask <= 15",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "6",
+        "explanation": "The high-pressure flag is set, so shutdown takes priority over the open-door warning.",
+        "expectedOutput": "SHUTDOWN",
+        "expected": "SHUTDOWN",
+        "output": "SHUTDOWN"
+      },
+      {
+        "input": "12",
+        "explanation": "Only the door-open and low-battery flags are set.",
+        "expectedOutput": "WARNING",
+        "expected": "WARNING",
+        "output": "WARNING"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "0",
+        "expectedOutput": "SAFE",
+        "expected": "SAFE",
+        "output": "SAFE"
+      },
+      {
+        "input": "1",
+        "expectedOutput": "SHUTDOWN",
+        "expected": "SHUTDOWN",
+        "output": "SHUTDOWN"
+      },
+      {
+        "input": "8",
+        "expectedOutput": "WARNING",
+        "expected": "WARNING",
+        "output": "WARNING"
+      },
+      {
+        "input": "4",
+        "expectedOutput": "WARNING",
+        "expected": "WARNING",
+        "output": "WARNING"
+      },
+      {
+        "input": "15",
+        "expectedOutput": "SHUTDOWN",
+        "expected": "SHUTDOWN",
+        "output": "SHUTDOWN"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Server Permission Mask",
+    "difficulty": "Hard",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 12: Bitwise Operators and Precedence",
+    "description": "A server stores permissions in an integer bitmask: bit 0 (value 1) grants read access, bit 1 (value 2) grants write access, and bit 2 (value 4) grants administrator access. Administrator access takes priority. Otherwise, print READ-WRITE if both read and write are set, READ-ONLY if only read is set, WRITE-ONLY if only write is set, or NO ACCESS if neither is set. Use bitwise operations and explicit parentheses when checking combined flags.",
+    "inputFormat": "One integer permission_mask.",
+    "outputFormat": "ADMIN, READ-WRITE, READ-ONLY, WRITE-ONLY, or NO ACCESS",
+    "constraints": "0 <= permission_mask <= 7",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "3",
+        "explanation": "Both read and write bits are set, and the administrator bit is not set.",
+        "expectedOutput": "READ-WRITE",
+        "expected": "READ-WRITE",
+        "output": "READ-WRITE"
+      },
+      {
+        "input": "4",
+        "explanation": "The administrator bit takes priority.",
+        "expectedOutput": "ADMIN",
+        "expected": "ADMIN",
+        "output": "ADMIN"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "0",
+        "expectedOutput": "NO ACCESS",
+        "expected": "NO ACCESS",
+        "output": "NO ACCESS"
+      },
+      {
+        "input": "1",
+        "expectedOutput": "READ-ONLY",
+        "expected": "READ-ONLY",
+        "output": "READ-ONLY"
+      },
+      {
+        "input": "2",
+        "expectedOutput": "WRITE-ONLY",
+        "expected": "WRITE-ONLY",
+        "output": "WRITE-ONLY"
+      },
+      {
+        "input": "5",
+        "expectedOutput": "ADMIN",
+        "expected": "ADMIN",
+        "output": "ADMIN"
+      },
+      {
+        "input": "7",
+        "expectedOutput": "ADMIN",
+        "expected": "ADMIN",
+        "output": "ADMIN"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Telemetry Memory Footprint",
+    "difficulty": "Easy",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 12: sizeof Operator",
+    "description": "A telemetry logger stores one int sensor ID and one float reading for each packet. Given the number of packets, calculate the total storage in bytes using sizeof(int) and sizeof(float). Do not assume the sizes; use the sizeof operator in your program.",
+    "inputFormat": "One non-negative integer: packet_count.",
+    "outputFormat": "Memory: <bytes> bytes",
+    "constraints": "0 <= packet_count <= 100000",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "5",
+        "explanation": "On the judge compiler, sizeof(int) and sizeof(float) are each 4 bytes, so 5 packets use 5*(4+4) bytes.",
+        "expectedOutput": "Memory: 40 bytes",
+        "expected": "Memory: 40 bytes",
+        "output": "Memory: 40 bytes"
+      },
+      {
+        "input": "1",
+        "explanation": "One packet stores one int and one float.",
+        "expectedOutput": "Memory: 8 bytes",
+        "expected": "Memory: 8 bytes",
+        "output": "Memory: 8 bytes"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "0",
+        "expectedOutput": "Memory: 0 bytes",
+        "expected": "Memory: 0 bytes",
+        "output": "Memory: 0 bytes"
+      },
+      {
+        "input": "2",
+        "expectedOutput": "Memory: 16 bytes",
+        "expected": "Memory: 16 bytes",
+        "output": "Memory: 16 bytes"
+      },
+      {
+        "input": "10",
+        "expectedOutput": "Memory: 80 bytes",
+        "expected": "Memory: 80 bytes",
+        "output": "Memory: 80 bytes"
+      },
+      {
+        "input": "1024",
+        "expectedOutput": "Memory: 8192 bytes",
+        "expected": "Memory: 8192 bytes",
+        "output": "Memory: 8192 bytes"
+      },
+      {
+        "input": "100000",
+        "expectedOutput": "Memory: 800000 bytes",
+        "expected": "Memory: 800000 bytes",
+        "output": "Memory: 800000 bytes"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Flight Controller Expression Evaluator",
+    "difficulty": "Medium",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 12: Operator Precedence and Expression Evaluation",
+    "description": "A flight controller computes a telemetry checksum from three integer readings using the expression a + b * c - a / b. Evaluate it using C operator precedence and integer division. Do not add parentheses that change the expression. The second input value is never zero.",
+    "inputFormat": "Three space-separated integers: a b c.",
+    "outputFormat": "Result: <integer>",
+    "constraints": "-1000 <= a, b, c <= 1000\nb != 0\nAll intermediate results fit in int",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "12 5 3",
+        "explanation": "Multiplication and division happen before addition and subtraction: 12 + 15 - 2.",
+        "expectedOutput": "Result: 25",
+        "expected": "Result: 25",
+        "output": "Result: 25"
+      },
+      {
+        "input": "20 6 4",
+        "explanation": "The expression is 20 + 24 - 3 using integer division.",
+        "expectedOutput": "Result: 41",
+        "expected": "Result: 41",
+        "output": "Result: 41"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "7 2 3",
+        "expectedOutput": "Result: 10",
+        "expected": "Result: 10",
+        "output": "Result: 10"
+      },
+      {
+        "input": "-12 5 4",
+        "expectedOutput": "Result: 10",
+        "expected": "Result: 10",
+        "output": "Result: 10"
+      },
+      {
+        "input": "25 -4 3",
+        "expectedOutput": "Result: 19",
+        "expected": "Result: 19",
+        "output": "Result: 19"
+      },
+      {
+        "input": "100 10 0",
+        "expectedOutput": "Result: 90",
+        "expected": "Result: 90",
+        "output": "Result: 90"
+      },
+      {
+        "input": "9 2 -5",
+        "expectedOutput": "Result: -5",
+        "expected": "Result: -5",
+        "output": "Result: -5"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Scholarship Priority Decision",
+    "difficulty": "Medium",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 13: if and Logical Operators",
+    "description": "A college awards a scholarship only if each of three subject marks is at least 60, the average is at least 80, and attendance is at least 85%. Read the three marks and attendance percentage. Print ELIGIBLE only when all conditions are true; otherwise print NOT ELIGIBLE.",
+    "inputFormat": "Four integers: mark1 mark2 mark3 attendance.",
+    "outputFormat": "ELIGIBLE or NOT ELIGIBLE",
+    "constraints": "0 <= each mark <= 100\n0 <= attendance <= 100",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "85 92 78 90",
+        "explanation": "Every mark is at least 60, the average is at least 80, and attendance is at least 85%.",
+        "expectedOutput": "ELIGIBLE",
+        "expected": "ELIGIBLE",
+        "output": "ELIGIBLE"
+      },
+      {
+        "input": "90 90 55 100",
+        "explanation": "One subject mark is below 60.",
+        "expectedOutput": "NOT ELIGIBLE",
+        "expected": "NOT ELIGIBLE",
+        "output": "NOT ELIGIBLE"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "60 100 80 85",
+        "expectedOutput": "ELIGIBLE",
+        "expected": "ELIGIBLE",
+        "output": "ELIGIBLE"
+      },
+      {
+        "input": "79 79 79 100",
+        "expectedOutput": "NOT ELIGIBLE",
+        "expected": "NOT ELIGIBLE",
+        "output": "NOT ELIGIBLE"
+      },
+      {
+        "input": "80 80 80 84",
+        "expectedOutput": "NOT ELIGIBLE",
+        "expected": "NOT ELIGIBLE",
+        "output": "NOT ELIGIBLE"
+      },
+      {
+        "input": "59 100 100 100",
+        "expectedOutput": "NOT ELIGIBLE",
+        "expected": "NOT ELIGIBLE",
+        "output": "NOT ELIGIBLE"
+      },
+      {
+        "input": "100 100 100 85",
+        "expectedOutput": "ELIGIBLE",
+        "expected": "ELIGIBLE",
+        "output": "ELIGIBLE"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Equipment Service Charge",
+    "difficulty": "Medium",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 13: Else-If Ladder",
+    "description": "A repair centre charges a fixed ₹25 service fee plus progressive labour charges. The first 50 labour hours cost ₹2 per hour, hours 51-150 cost ₹3 per hour, and every hour above 150 costs ₹4 per hour. Read the number of labour hours and print the total charge to two decimal places.",
+    "inputFormat": "One non-negative integer: labour_hours.",
+    "outputFormat": "Charge: <amount>",
+    "constraints": "0 <= labour_hours <= 100000",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "180",
+        "explanation": "The charge is ₹25 + 50*₹2 + 100*₹3 + 30*₹4.",
+        "expectedOutput": "Charge: 545.00",
+        "expected": "Charge: 545.00",
+        "output": "Charge: 545.00"
+      },
+      {
+        "input": "40",
+        "explanation": "The charge is ₹25 + 40*₹2.",
+        "expectedOutput": "Charge: 105.00",
+        "expected": "Charge: 105.00",
+        "output": "Charge: 105.00"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "0",
+        "expectedOutput": "Charge: 25.00",
+        "expected": "Charge: 25.00",
+        "output": "Charge: 25.00"
+      },
+      {
+        "input": "50",
+        "expectedOutput": "Charge: 125.00",
+        "expected": "Charge: 125.00",
+        "output": "Charge: 125.00"
+      },
+      {
+        "input": "150",
+        "expectedOutput": "Charge: 425.00",
+        "expected": "Charge: 425.00",
+        "output": "Charge: 425.00"
+      },
+      {
+        "input": "151",
+        "expectedOutput": "Charge: 429.00",
+        "expected": "Charge: 429.00",
+        "output": "Charge: 429.00"
+      },
+      {
+        "input": "300",
+        "expectedOutput": "Charge: 1025.00",
+        "expected": "Charge: 1025.00",
+        "output": "Charge: 1025.00"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Hospital Triage Monitor",
+    "difficulty": "Hard",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 14: Nested If-Else",
+    "description": "A hospital triage monitor assigns a patient priority from temperature, oxygen saturation, and age. Print EMERGENCY if temperature is at least 40.0°C or oxygen is below 90%. Otherwise print URGENT if temperature is at least 38.5°C, oxygen is below 95%, or age is at least 65. Otherwise print ROUTINE. Emergency has the highest priority.",
+    "inputFormat": "A floating-point temperature, an integer oxygen_saturation, and an integer age.",
+    "outputFormat": "EMERGENCY, URGENT, or ROUTINE",
+    "constraints": "30.0 <= temperature <= 45.0\n0 <= oxygen_saturation <= 100\n0 <= age <= 120",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "40.0 98 20",
+        "explanation": "Temperature is exactly at the emergency threshold.",
+        "expectedOutput": "EMERGENCY",
+        "expected": "EMERGENCY",
+        "output": "EMERGENCY"
+      },
+      {
+        "input": "37.0 96 70",
+        "explanation": "The patient is not in the emergency category, but is at least 65 years old.",
+        "expectedOutput": "URGENT",
+        "expected": "URGENT",
+        "output": "URGENT"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "37.0 96 25",
+        "expectedOutput": "ROUTINE",
+        "expected": "ROUTINE",
+        "output": "ROUTINE"
+      },
+      {
+        "input": "39.5 95 30",
+        "expectedOutput": "URGENT",
+        "expected": "URGENT",
+        "output": "URGENT"
+      },
+      {
+        "input": "38.5 96 40",
+        "expectedOutput": "URGENT",
+        "expected": "URGENT",
+        "output": "URGENT"
+      },
+      {
+        "input": "37.0 90 30",
+        "expectedOutput": "URGENT",
+        "expected": "URGENT",
+        "output": "URGENT"
+      },
+      {
+        "input": "39.9 89 20",
+        "expectedOutput": "EMERGENCY",
+        "expected": "EMERGENCY",
+        "output": "EMERGENCY"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Menu-Driven Unit Converter",
+    "difficulty": "Easy",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 14-15: Switch and Menu-Driven Programming",
+    "description": "A workshop unit converter has three menu options: 1 converts km/h to m/s by dividing by 3.6; 2 converts Celsius to Fahrenheit using value*9/5 + 32; 3 converts kilograms to pounds by multiplying by 2.20462. Read the menu choice and value. Use a switch statement. For any other choice, print Invalid choice. Print valid results to two decimal places.",
+    "inputFormat": "An integer choice followed by a floating-point value.",
+    "outputFormat": "Result: <value> or Invalid choice",
+    "constraints": "-100000.0 <= value <= 100000.0\nchoice is an integer",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "1 36",
+        "explanation": "36 km/h divided by 3.6 is 10 m/s.",
+        "expectedOutput": "Result: 10.00",
+        "expected": "Result: 10.00",
+        "output": "Result: 10.00"
+      },
+      {
+        "input": "2 0",
+        "explanation": "Zero Celsius is 32 Fahrenheit.",
+        "expectedOutput": "Result: 32.00",
+        "expected": "Result: 32.00",
+        "output": "Result: 32.00"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "3 1",
+        "expectedOutput": "Result: 2.20",
+        "expected": "Result: 2.20",
+        "output": "Result: 2.20"
+      },
+      {
+        "input": "2 100",
+        "expectedOutput": "Result: 212.00",
+        "expected": "Result: 212.00",
+        "output": "Result: 212.00"
+      },
+      {
+        "input": "1 0",
+        "expectedOutput": "Result: 0.00",
+        "expected": "Result: 0.00",
+        "output": "Result: 0.00"
+      },
+      {
+        "input": "9 5",
+        "expectedOutput": "Invalid choice",
+        "expected": "Invalid choice",
+        "output": "Invalid choice"
+      },
+      {
+        "input": "3 10",
+        "expectedOutput": "Result: 22.05",
+        "expected": "Result: 22.05",
+        "output": "Result: 22.05"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Vending Machine Payment",
+    "difficulty": "Easy",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 14-15: Switch and If-Else",
+    "description": "A vending machine has four products: code 1 costs ₹25, code 2 costs ₹40, code 3 costs ₹35, and code 4 costs ₹60. Use a switch statement to select the price. Print Invalid selection for any other code. If payment is less than the selected price, print Insufficient payment; otherwise print the change.",
+    "inputFormat": "Two integers: product_code amount_paid.",
+    "outputFormat": "Invalid selection, Insufficient payment, or Change: <amount>",
+    "constraints": "product_code is an integer\n0 <= amount_paid <= 100000",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "3 50",
+        "explanation": "Product 3 costs ₹35, so the change is ₹15.",
+        "expectedOutput": "Change: 15",
+        "expected": "Change: 15",
+        "output": "Change: 15"
+      },
+      {
+        "input": "4 40",
+        "explanation": "Product 4 costs ₹60, which is more than the payment.",
+        "expectedOutput": "Insufficient payment",
+        "expected": "Insufficient payment",
+        "output": "Insufficient payment"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "1 25",
+        "expectedOutput": "Change: 0",
+        "expected": "Change: 0",
+        "output": "Change: 0"
+      },
+      {
+        "input": "2 100",
+        "expectedOutput": "Change: 60",
+        "expected": "Change: 60",
+        "output": "Change: 60"
+      },
+      {
+        "input": "9 500",
+        "expectedOutput": "Invalid selection",
+        "expected": "Invalid selection",
+        "output": "Invalid selection"
+      },
+      {
+        "input": "4 100",
+        "expectedOutput": "Change: 40",
+        "expected": "Change: 40",
+        "output": "Change: 40"
+      },
+      {
+        "input": "1 0",
+        "expectedOutput": "Insufficient payment",
+        "expected": "Insufficient payment",
+        "output": "Insufficient payment"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Secure Server Login",
+    "difficulty": "Medium",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 14: Nested If-Else and Decision Priority",
+    "description": "A secure server checks login steps in order. Read three flags: user_exists, password_matches, and two_factor_passed, where each is 1 for true and 0 for false. Print UNKNOWN USER if the user does not exist. Otherwise print INVALID PASSWORD if the password does not match. Otherwise print TWO-FACTOR REQUIRED if two-factor verification did not pass. If all checks pass, print LOGIN SUCCESS.",
+    "inputFormat": "Three integers: user_exists password_matches two_factor_passed.",
+    "outputFormat": "UNKNOWN USER, INVALID PASSWORD, TWO-FACTOR REQUIRED, or LOGIN SUCCESS",
+    "constraints": "Each input is either 0 or 1",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "1 1 1",
+        "explanation": "The user exists and both authentication checks pass.",
+        "expectedOutput": "LOGIN SUCCESS",
+        "expected": "LOGIN SUCCESS",
+        "output": "LOGIN SUCCESS"
+      },
+      {
+        "input": "1 0 1",
+        "explanation": "The password check fails before the two-factor check is considered.",
+        "expectedOutput": "INVALID PASSWORD",
+        "expected": "INVALID PASSWORD",
+        "output": "INVALID PASSWORD"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "0 1 1",
+        "expectedOutput": "UNKNOWN USER",
+        "expected": "UNKNOWN USER",
+        "output": "UNKNOWN USER"
+      },
+      {
+        "input": "1 1 0",
+        "expectedOutput": "TWO-FACTOR REQUIRED",
+        "expected": "TWO-FACTOR REQUIRED",
+        "output": "TWO-FACTOR REQUIRED"
+      },
+      {
+        "input": "0 0 0",
+        "expectedOutput": "UNKNOWN USER",
+        "expected": "UNKNOWN USER",
+        "output": "UNKNOWN USER"
+      },
+      {
+        "input": "1 0 0",
+        "expectedOutput": "INVALID PASSWORD",
+        "expected": "INVALID PASSWORD",
+        "output": "INVALID PASSWORD"
+      },
+      {
+        "input": "0 1 0",
+        "expectedOutput": "UNKNOWN USER",
+        "expected": "UNKNOWN USER",
+        "output": "UNKNOWN USER"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Roadside Speeding Fine",
+    "difficulty": "Hard",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 13-14: Else-If Ladder and Nested Decisions",
+    "description": "A traffic system calculates speeding fines. If speed is at or below the limit, the fine is ₹0. Outside a school zone, the fine is ₹200 for up to 20 km/h over the limit and ₹500 for more than 20 km/h over. In a school zone, those fines are ₹500 and ₹1,000 respectively. Read speed, limit, and a school_zone flag (1 for yes, 0 for no).",
+    "inputFormat": "Three integers: speed limit school_zone.",
+    "outputFormat": "Fine: <amount>",
+    "constraints": "0 <= speed <= 300\n1 <= limit <= 200\nschool_zone is 0 or 1",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "78 60 1",
+        "explanation": "The vehicle is 18 km/h over the limit in a school zone.",
+        "expectedOutput": "Fine: 500",
+        "expected": "Fine: 500",
+        "output": "Fine: 500"
+      },
+      {
+        "input": "55 60 0",
+        "explanation": "The vehicle is below the speed limit.",
+        "expectedOutput": "Fine: 0",
+        "expected": "Fine: 0",
+        "output": "Fine: 0"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "60 60 1",
+        "expectedOutput": "Fine: 0",
+        "expected": "Fine: 0",
+        "output": "Fine: 0"
+      },
+      {
+        "input": "70 60 0",
+        "expectedOutput": "Fine: 200",
+        "expected": "Fine: 200",
+        "output": "Fine: 200"
+      },
+      {
+        "input": "81 60 0",
+        "expectedOutput": "Fine: 500",
+        "expected": "Fine: 500",
+        "output": "Fine: 500"
+      },
+      {
+        "input": "100 60 1",
+        "expectedOutput": "Fine: 1000",
+        "expected": "Fine: 1000",
+        "output": "Fine: 1000"
+      },
+      {
+        "input": "61 60 1",
+        "expectedOutput": "Fine: 500",
+        "expected": "Fine: 500",
+        "output": "Fine: 500"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Quality Bonus Selector",
+    "difficulty": "Easy",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 15: Conditional Operator",
+    "description": "A production unit receives a ₹1,000 quality bonus only when its score is at least 90 and its attendance is at least 95%. Read the score and attendance. Use the conditional operator (?:) to select the bonus amount, then print it.",
+    "inputFormat": "Two integers: quality_score attendance_percentage.",
+    "outputFormat": "Bonus: <amount>",
+    "constraints": "0 <= quality_score <= 100\n0 <= attendance_percentage <= 100",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "90 95",
+        "explanation": "Both thresholds are met exactly.",
+        "expectedOutput": "Bonus: 1000",
+        "expected": "Bonus: 1000",
+        "output": "Bonus: 1000"
+      },
+      {
+        "input": "89 100",
+        "explanation": "The quality score is below 90.",
+        "expectedOutput": "Bonus: 0",
+        "expected": "Bonus: 0",
+        "output": "Bonus: 0"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "100 94",
+        "expectedOutput": "Bonus: 0",
+        "expected": "Bonus: 0",
+        "output": "Bonus: 0"
+      },
+      {
+        "input": "90 100",
+        "expectedOutput": "Bonus: 1000",
+        "expected": "Bonus: 1000",
+        "output": "Bonus: 1000"
+      },
+      {
+        "input": "89 94",
+        "expectedOutput": "Bonus: 0",
+        "expected": "Bonus: 0",
+        "output": "Bonus: 0"
+      },
+      {
+        "input": "70 99",
+        "expectedOutput": "Bonus: 0",
+        "expected": "Bonus: 0",
+        "output": "Bonus: 0"
+      },
+      {
+        "input": "91 95",
+        "expectedOutput": "Bonus: 1000",
+        "expected": "Bonus: 1000",
+        "output": "Bonus: 1000"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Menu-Driven Service Calculator",
+    "difficulty": "Hard",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 15: Switch and Menu-Driven Programming",
+    "description": "A service desk calculator offers four operations: 1 adds two values, 2 subtracts the second value from the first, 3 multiplies the values, and 4 divides the first value by the second. Use a switch statement. Print Invalid choice for any other option. For division by zero, print Cannot divide by zero. Print valid results to two decimal places.",
+    "inputFormat": "An integer choice followed by two floating-point values: choice value1 value2.",
+    "outputFormat": "Result: <value>, Invalid choice, or Cannot divide by zero",
+    "constraints": "-100000.0 <= value1, value2 <= 100000.0\nchoice is an integer",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "1 3 7",
+        "explanation": "Option 1 adds 3 and 7.",
+        "expectedOutput": "Result: 10.00",
+        "expected": "Result: 10.00",
+        "output": "Result: 10.00"
+      },
+      {
+        "input": "4 10 2",
+        "explanation": "Option 4 divides 10 by 2.",
+        "expectedOutput": "Result: 5.00",
+        "expected": "Result: 5.00",
+        "output": "Result: 5.00"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "2 10 3",
+        "expectedOutput": "Result: 7.00",
+        "expected": "Result: 7.00",
+        "output": "Result: 7.00"
+      },
+      {
+        "input": "3 -4 2",
+        "expectedOutput": "Result: -8.00",
+        "expected": "Result: -8.00",
+        "output": "Result: -8.00"
+      },
+      {
+        "input": "4 7 2",
+        "expectedOutput": "Result: 3.50",
+        "expected": "Result: 3.50",
+        "output": "Result: 3.50"
+      },
+      {
+        "input": "4 1 0",
+        "expectedOutput": "Cannot divide by zero",
+        "expected": "Cannot divide by zero",
+        "output": "Cannot divide by zero"
+      },
+      {
+        "input": "9 4 2",
+        "expectedOutput": "Invalid choice",
+        "expected": "Invalid choice",
+        "output": "Invalid choice"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Parcel Fee Boundary Checker",
+    "difficulty": "Easy",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 10: Debugging and Boundary Testing",
+    "description": "A parcel desk corrected a fee rule that mishandled exact weight limits. For an integer parcel weight, print FREE when weight is at most 5, SMALL FEE when it is 6 through 20, HEAVY FEE when it is 21 through 40, and REJECTED when it is above 40. Check the inclusive boundaries carefully.",
+    "inputFormat": "One integer: weight.",
+    "outputFormat": "FREE, SMALL FEE, HEAVY FEE, or REJECTED",
+    "constraints": "0 <= weight <= 50",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "5",
+        "expectedOutput": "FREE",
+        "explanation": "Weight 5 is exactly at the free limit.",
+        "expected": "FREE",
+        "output": "FREE"
+      },
+      {
+        "input": "20",
+        "expectedOutput": "SMALL FEE",
+        "explanation": "Weight 20 is still inside the small-fee range.",
+        "expected": "SMALL FEE",
+        "output": "SMALL FEE"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "0",
+        "expectedOutput": "FREE",
+        "expected": "FREE",
+        "output": "FREE"
+      },
+      {
+        "input": "6",
+        "expectedOutput": "SMALL FEE",
+        "expected": "SMALL FEE",
+        "output": "SMALL FEE"
+      },
+      {
+        "input": "21",
+        "expectedOutput": "HEAVY FEE",
+        "expected": "HEAVY FEE",
+        "output": "HEAVY FEE"
+      },
+      {
+        "input": "40",
+        "expectedOutput": "HEAVY FEE",
+        "expected": "HEAVY FEE",
+        "output": "HEAVY FEE"
+      },
+      {
+        "input": "41",
+        "expectedOutput": "REJECTED",
+        "expected": "REJECTED",
+        "output": "REJECTED"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Cold-Chain Sensor Validator",
+    "difficulty": "Medium",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 10-11: Validation and Boundary Testing",
+    "description": "A cold-chain monitor must reject sensor readings outside its supported range before classifying them. Print INVALID when temperature is below -40 or above 125. For a valid reading, print FREEZING when it is at most 0, OVERHEAT when it is at least 80, and NORMAL otherwise. The range endpoints are valid.",
+    "inputFormat": "One integer: temperature.",
+    "outputFormat": "INVALID, FREEZING, OVERHEAT, or NORMAL",
+    "constraints": "-100 <= temperature <= 200",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "-41",
+        "expectedOutput": "INVALID",
+        "explanation": "The reading is below the valid sensor range.",
+        "expected": "INVALID",
+        "output": "INVALID"
+      },
+      {
+        "input": "80",
+        "expectedOutput": "OVERHEAT",
+        "explanation": "80 is the inclusive overheat threshold.",
+        "expected": "OVERHEAT",
+        "output": "OVERHEAT"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "-40",
+        "expectedOutput": "FREEZING",
+        "expected": "FREEZING",
+        "output": "FREEZING"
+      },
+      {
+        "input": "0",
+        "expectedOutput": "FREEZING",
+        "expected": "FREEZING",
+        "output": "FREEZING"
+      },
+      {
+        "input": "1",
+        "expectedOutput": "NORMAL",
+        "expected": "NORMAL",
+        "output": "NORMAL"
+      },
+      {
+        "input": "79",
+        "expectedOutput": "NORMAL",
+        "expected": "NORMAL",
+        "output": "NORMAL"
+      },
+      {
+        "input": "125",
+        "expectedOutput": "OVERHEAT",
+        "expected": "OVERHEAT",
+        "output": "OVERHEAT"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Three-Sensor Diagnostic Audit",
+    "difficulty": "Hard",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 11: Debugging, Input Validation, and Testing",
+    "description": "A plant audits three sensor readings. First, print INVALID if any reading is outside 0 through 100. For valid readings, print SENSOR FAULT if any reading is 0. Otherwise, use the average of the three readings: print ALERT when the average is at least 80, STABLE when it is at least 50, and LOW otherwise. Use the exact sum thresholds so fractional averages are handled correctly.",
+    "inputFormat": "Three integers: reading1 reading2 reading3.",
+    "outputFormat": "INVALID, SENSOR FAULT, ALERT, STABLE, or LOW",
+    "constraints": "-100 <= each reading <= 200",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "90 80 70",
+        "expectedOutput": "ALERT",
+        "explanation": "The average is exactly 80.",
+        "expected": "ALERT",
+        "output": "ALERT"
+      },
+      {
+        "input": "50 55 60",
+        "expectedOutput": "STABLE",
+        "explanation": "The average is 55, between the stable and alert thresholds.",
+        "expected": "STABLE",
+        "output": "STABLE"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "-1 50 50",
+        "expectedOutput": "INVALID",
+        "expected": "INVALID",
+        "output": "INVALID"
+      },
+      {
+        "input": "0 80 80",
+        "expectedOutput": "SENSOR FAULT",
+        "expected": "SENSOR FAULT",
+        "output": "SENSOR FAULT"
+      },
+      {
+        "input": "10 20 30",
+        "expectedOutput": "LOW",
+        "expected": "LOW",
+        "output": "LOW"
+      },
+      {
+        "input": "60 60 60",
+        "expectedOutput": "STABLE",
+        "expected": "STABLE",
+        "output": "STABLE"
+      },
+      {
+        "input": "100 80 60",
+        "expectedOutput": "ALERT",
+        "expected": "ALERT",
+        "output": "ALERT"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Sensor Polarity Checker",
+    "difficulty": "Easy",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 12: Bitwise AND",
+    "description": "A sensor gateway labels an integer code as EVEN or ODD. Use the least significant bit with the bitwise AND operator to determine the result.",
+    "inputFormat": "One non-negative integer: code.",
+    "outputFormat": "EVEN or ODD",
+    "constraints": "0 <= code <= 1000000",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "14",
+        "expectedOutput": "EVEN",
+        "explanation": "The least significant bit is 0.",
+        "expected": "EVEN",
+        "output": "EVEN"
+      },
+      {
+        "input": "27",
+        "expectedOutput": "ODD",
+        "explanation": "The least significant bit is 1.",
+        "expected": "ODD",
+        "output": "ODD"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "0",
+        "expectedOutput": "EVEN",
+        "expected": "EVEN",
+        "output": "EVEN"
+      },
+      {
+        "input": "1",
+        "expectedOutput": "ODD",
+        "expected": "ODD",
+        "output": "ODD"
+      },
+      {
+        "input": "2",
+        "expectedOutput": "EVEN",
+        "expected": "EVEN",
+        "output": "EVEN"
+      },
+      {
+        "input": "255",
+        "expectedOutput": "ODD",
+        "expected": "ODD",
+        "output": "ODD"
+      },
+      {
+        "input": "1000000",
+        "expectedOutput": "EVEN",
+        "expected": "EVEN",
+        "output": "EVEN"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Composite Hazard Mask",
+    "difficulty": "Medium",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 12: Bitwise Operators and Masks",
+    "description": "A control panel stores four flags in an integer mask: bit 0 means gas leak, bit 1 means overheating, bit 2 means an open door, and bit 3 means backup power failure. Print EVACUATE if either bit 0 or bit 1 is set. Otherwise print CHECK if bit 2 or bit 3 is set. Print SAFE if none of these flags is set.",
+    "inputFormat": "One integer: hazard_mask.",
+    "outputFormat": "EVACUATE, CHECK, or SAFE",
+    "constraints": "0 <= hazard_mask <= 15",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "5",
+        "expectedOutput": "EVACUATE",
+        "explanation": "Bit 0 is set, so evacuation takes priority.",
+        "expected": "EVACUATE",
+        "output": "EVACUATE"
+      },
+      {
+        "input": "12",
+        "expectedOutput": "CHECK",
+        "explanation": "Only the door and backup-power flags are set.",
+        "expected": "CHECK",
+        "output": "CHECK"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "0",
+        "expectedOutput": "SAFE",
+        "expected": "SAFE",
+        "output": "SAFE"
+      },
+      {
+        "input": "1",
+        "expectedOutput": "EVACUATE",
+        "expected": "EVACUATE",
+        "output": "EVACUATE"
+      },
+      {
+        "input": "2",
+        "expectedOutput": "EVACUATE",
+        "expected": "EVACUATE",
+        "output": "EVACUATE"
+      },
+      {
+        "input": "4",
+        "expectedOutput": "CHECK",
+        "expected": "CHECK",
+        "output": "CHECK"
+      },
+      {
+        "input": "15",
+        "expectedOutput": "EVACUATE",
+        "expected": "EVACUATE",
+        "output": "EVACUATE"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "title": "Compact Status Register Decoder",
+    "difficulty": "Hard",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 12: Bitwise Shifts, Masks, and Decision Priority",
+    "description": "An 8-bit status register uses bits 0-2 for warning flags, bit 3 for service override, and bits 4-7 for a severity value. Extract severity with a right shift and mask. Print SERVICE if bit 3 is set. Otherwise print CRITICAL if severity is at least 10. Otherwise print WARNING if severity is at least 5 or any warning flag is set. Print CLEAR in all other cases.",
+    "inputFormat": "One integer: status_register.",
+    "outputFormat": "SERVICE, CRITICAL, WARNING, or CLEAR",
+    "constraints": "0 <= status_register <= 255",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "0",
+        "expectedOutput": "CLEAR",
+        "explanation": "No flags or severity bits are set.",
+        "expected": "CLEAR",
+        "output": "CLEAR"
+      },
+      {
+        "input": "85",
+        "expectedOutput": "WARNING",
+        "explanation": "The severity field is 5, which reaches the warning threshold.",
+        "expected": "WARNING",
+        "output": "WARNING"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "8",
+        "expectedOutput": "SERVICE",
+        "expected": "SERVICE",
+        "output": "SERVICE"
+      },
+      {
+        "input": "160",
+        "expectedOutput": "CRITICAL",
+        "expected": "CRITICAL",
+        "output": "CRITICAL"
+      },
+      {
+        "input": "48",
+        "expectedOutput": "CLEAR",
+        "expected": "CLEAR",
+        "output": "CLEAR"
+      },
+      {
+        "input": "1",
+        "expectedOutput": "WARNING",
+        "expected": "WARNING",
+        "output": "WARNING"
+      },
+      {
+        "input": "248",
+        "expectedOutput": "SERVICE",
+        "expected": "SERVICE",
+        "output": "SERVICE"
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Quality Gate Approval",
+    "difficulty": "Easy",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 13: if Statement and Logical AND",
+    "description": "A factory accepts a batch only when its quality score is at least 90, the defect count is at most 2, and the final inspection passed. Print ACCEPT only when all three conditions are true; otherwise print REWORK.",
+    "inputFormat": "Three integers: quality_score defect_count inspection_passed.",
+    "outputFormat": "ACCEPT or REWORK",
+    "constraints": "0 <= quality_score <= 100\n0 <= defect_count <= 10\ninspection_passed is 0 or 1",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "90 2 1",
+        "expectedOutput": "ACCEPT",
+        "explanation": "All three requirements meet their thresholds.",
+        "expected": "ACCEPT",
+        "output": "ACCEPT"
+      },
+      {
+        "input": "95 3 1",
+        "expectedOutput": "REWORK",
+        "explanation": "The defect count exceeds the allowed maximum.",
+        "expected": "REWORK",
+        "output": "REWORK"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "100 0 1",
+        "expectedOutput": "ACCEPT",
+        "expected": "ACCEPT",
+        "output": "ACCEPT"
+      },
+      {
+        "input": "89 0 1",
+        "expectedOutput": "REWORK",
+        "expected": "REWORK",
+        "output": "REWORK"
+      },
+      {
+        "input": "100 3 1",
+        "expectedOutput": "REWORK",
+        "expected": "REWORK",
+        "output": "REWORK"
+      },
+      {
+        "input": "100 0 0",
+        "expectedOutput": "REWORK",
+        "expected": "REWORK",
+        "output": "REWORK"
+      },
+      {
+        "input": "0 0 1",
+        "expectedOutput": "REWORK",
+        "expected": "REWORK",
+        "output": "REWORK"
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "title": "Water Usage Category",
+    "difficulty": "Medium",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 13: else-if Ladder and Boundary Conditions",
+    "description": "A water utility labels a meter reading. Print INVALID for a negative number of units. For valid usage, print LOW for 0 through 100 units, MEDIUM for 101 through 300 units, and HIGH for more than 300 units. Use an else-if ladder so each value receives exactly one category.",
+    "inputFormat": "One integer: units_used.",
+    "outputFormat": "INVALID, LOW, MEDIUM, or HIGH",
+    "constraints": "-100 <= units_used <= 10000",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "100",
+        "expectedOutput": "LOW",
+        "explanation": "100 is the inclusive upper boundary of LOW.",
+        "expected": "LOW",
+        "output": "LOW"
+      },
+      {
+        "input": "301",
+        "expectedOutput": "HIGH",
+        "explanation": "Usage above 300 is categorized as HIGH.",
+        "expected": "HIGH",
+        "output": "HIGH"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "-1",
+        "expectedOutput": "INVALID",
+        "expected": "INVALID",
+        "output": "INVALID"
+      },
+      {
+        "input": "0",
+        "expectedOutput": "LOW",
+        "expected": "LOW",
+        "output": "LOW"
+      },
+      {
+        "input": "101",
+        "expectedOutput": "MEDIUM",
+        "expected": "MEDIUM",
+        "output": "MEDIUM"
+      },
+      {
+        "input": "300",
+        "expectedOutput": "MEDIUM",
+        "expected": "MEDIUM",
+        "output": "MEDIUM"
+      },
+      {
+        "input": "301",
+        "expectedOutput": "HIGH",
+        "expected": "HIGH",
+        "output": "HIGH"
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "title": "Factory Bonus Priority",
+    "difficulty": "Hard",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 13: Compound Conditions and Decision Priority",
+    "description": "A factory assigns a shift status using three values: safety incidents, quality score, and units produced. Print STOP if there is at least one safety incident. Otherwise print GOLD if the quality score is at least 95 and production is at least 1000. Otherwise print SILVER if the quality score is at least 85 or production is at least 1200. Print STANDARD otherwise. Apply the rules in this priority order.",
+    "inputFormat": "Three integers: safety_incidents quality_score units_produced.",
+    "outputFormat": "STOP, GOLD, SILVER, or STANDARD",
+    "constraints": "0 <= safety_incidents <= 20\n0 <= quality_score <= 100\n0 <= units_produced <= 5000",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "0 95 1000",
+        "expectedOutput": "GOLD",
+        "explanation": "Both GOLD requirements are met.",
+        "expected": "GOLD",
+        "output": "GOLD"
+      },
+      {
+        "input": "0 85 700",
+        "expectedOutput": "SILVER",
+        "explanation": "The quality score reaches the SILVER threshold.",
+        "expected": "SILVER",
+        "output": "SILVER"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "1 100 2000",
+        "expectedOutput": "STOP",
+        "expected": "STOP",
+        "output": "STOP"
+      },
+      {
+        "input": "0 94 1300",
+        "expectedOutput": "SILVER",
+        "expected": "SILVER",
+        "output": "SILVER"
+      },
+      {
+        "input": "0 84 1200",
+        "expectedOutput": "SILVER",
+        "expected": "SILVER",
+        "output": "SILVER"
+      },
+      {
+        "input": "0 84 1199",
+        "expectedOutput": "STANDARD",
+        "expected": "STANDARD",
+        "output": "STANDARD"
+      },
+      {
+        "input": "0 100 999",
+        "expectedOutput": "SILVER",
+        "expected": "SILVER",
+        "output": "SILVER"
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "title": "Secure Equipment Start",
+    "difficulty": "Easy",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 14: Nested if-else Decisions",
+    "description": "A machine may start only after a sequence of safety checks. Read power_switch, guard_closed, and operator_present, each represented by 1 for yes and 0 for no. If power is off, print POWER OFF. Otherwise, if the guard is open, print CLOSE GUARD. Otherwise, if no operator is present, print NO OPERATOR. Print START when every check passes.",
+    "inputFormat": "Three integers: power_switch guard_closed operator_present.",
+    "outputFormat": "POWER OFF, CLOSE GUARD, NO OPERATOR, or START",
+    "constraints": "Each input is either 0 or 1",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "1 1 1",
+        "expectedOutput": "START",
+        "explanation": "Power, guard, and operator checks all pass.",
+        "expected": "START",
+        "output": "START"
+      },
+      {
+        "input": "1 0 1",
+        "expectedOutput": "CLOSE GUARD",
+        "explanation": "The open guard is the first failed check.",
+        "expected": "CLOSE GUARD",
+        "output": "CLOSE GUARD"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "0 1 1",
+        "expectedOutput": "POWER OFF",
+        "expected": "POWER OFF",
+        "output": "POWER OFF"
+      },
+      {
+        "input": "1 1 0",
+        "expectedOutput": "NO OPERATOR",
+        "expected": "NO OPERATOR",
+        "output": "NO OPERATOR"
+      },
+      {
+        "input": "0 0 0",
+        "expectedOutput": "POWER OFF",
+        "expected": "POWER OFF",
+        "output": "POWER OFF"
+      },
+      {
+        "input": "1 0 0",
+        "expectedOutput": "CLOSE GUARD",
+        "expected": "CLOSE GUARD",
+        "output": "CLOSE GUARD"
+      },
+      {
+        "input": "1 1 1",
+        "expectedOutput": "START",
+        "expected": "START",
+        "output": "START"
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "title": "Factory Line Priority Monitor",
+    "difficulty": "Medium",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 14: Nested if-else and Priority Decisions",
+    "description": "A factory line reads temperature, vibration, and an emergency-stop flag. If the emergency stop is active, print STOPPED. Otherwise, print CRITICAL when temperature is at least 100. For temperatures from 80 up to (but not including) 100, print SHUTDOWN when vibration is at least 70, or REDUCE SPEED otherwise. Below 80, print INSPECT when vibration is at least 90, and NORMAL otherwise.",
+    "inputFormat": "A floating-point temperature, an integer vibration, and an integer emergency_stop flag.",
+    "outputFormat": "STOPPED, CRITICAL, SHUTDOWN, REDUCE SPEED, INSPECT, or NORMAL",
+    "constraints": "0.0 <= temperature <= 150.0\n0 <= vibration <= 100\nemergency_stop is 0 or 1",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "105.0 40 0",
+        "expectedOutput": "CRITICAL",
+        "explanation": "Temperature is at least 100.",
+        "expected": "CRITICAL",
+        "output": "CRITICAL"
+      },
+      {
+        "input": "85.0 70 0",
+        "expectedOutput": "SHUTDOWN",
+        "explanation": "Temperature is in the high range and vibration reaches 70.",
+        "expected": "SHUTDOWN",
+        "output": "SHUTDOWN"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "75.0 90 0",
+        "expectedOutput": "INSPECT",
+        "expected": "INSPECT",
+        "output": "INSPECT"
+      },
+      {
+        "input": "75.0 89 0",
+        "expectedOutput": "NORMAL",
+        "expected": "NORMAL",
+        "output": "NORMAL"
+      },
+      {
+        "input": "90.0 69 0",
+        "expectedOutput": "REDUCE SPEED",
+        "expected": "REDUCE SPEED",
+        "output": "REDUCE SPEED"
+      },
+      {
+        "input": "80.0 70 0",
+        "expectedOutput": "SHUTDOWN",
+        "expected": "SHUTDOWN",
+        "output": "SHUTDOWN"
+      },
+      {
+        "input": "120.0 100 1",
+        "expectedOutput": "STOPPED",
+        "expected": "STOPPED",
+        "output": "STOPPED"
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "title": "Cold Storage Power Arbiter",
+    "difficulty": "Hard",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 14: Nested Decisions and Priority",
+    "description": "A cold-storage room monitors main power, backup power, and temperature. If main power is available, print COOLING FAILURE when temperature is above 8.0°C and NORMAL otherwise. If main power is unavailable but backup power is available, print EMERGENCY COOLING when temperature is above 8.0°C and BACKUP ACTIVE otherwise. If neither power source is available, print OUTAGE regardless of temperature.",
+    "inputFormat": "Two integers main_power backup_power followed by a floating-point temperature.",
+    "outputFormat": "COOLING FAILURE, NORMAL, EMERGENCY COOLING, BACKUP ACTIVE, or OUTAGE",
+    "constraints": "main_power and backup_power are each 0 or 1\n-30.0 <= temperature <= 30.0",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "1 1 4.0",
+        "expectedOutput": "NORMAL",
+        "explanation": "Main power is available and the temperature is safe.",
+        "expected": "NORMAL",
+        "output": "NORMAL"
+      },
+      {
+        "input": "0 1 10.0",
+        "expectedOutput": "EMERGENCY COOLING",
+        "explanation": "Backup power is running while temperature exceeds 8.0°C.",
+        "expected": "EMERGENCY COOLING",
+        "output": "EMERGENCY COOLING"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "0 0 10.0",
+        "expectedOutput": "OUTAGE",
+        "expected": "OUTAGE",
+        "output": "OUTAGE"
+      },
+      {
+        "input": "0 1 4.0",
+        "expectedOutput": "BACKUP ACTIVE",
+        "expected": "BACKUP ACTIVE",
+        "output": "BACKUP ACTIVE"
+      },
+      {
+        "input": "1 1 9.0",
+        "expectedOutput": "COOLING FAILURE",
+        "expected": "COOLING FAILURE",
+        "output": "COOLING FAILURE"
+      },
+      {
+        "input": "1 0 8.0",
+        "expectedOutput": "NORMAL",
+        "expected": "NORMAL",
+        "output": "NORMAL"
+      },
+      {
+        "input": "1 0 8.1",
+        "expectedOutput": "COOLING FAILURE",
+        "expected": "COOLING FAILURE",
+        "output": "COOLING FAILURE"
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "title": "Museum Entry Fee Selector",
+    "difficulty": "Easy",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 15: Conditional Operator",
+    "description": "A museum charges an entry fee based on age: visitors younger than 12 pay 50, and everyone else pays 100. Use the conditional operator to choose the fee and print it in the required format.",
+    "inputFormat": "One integer: age.",
+    "outputFormat": "Fee: <amount>",
+    "constraints": "0 <= age <= 120",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "11",
+        "expectedOutput": "Fee: 50",
+        "explanation": "Age 11 is below 12.",
+        "expected": "Fee: 50",
+        "output": "Fee: 50"
+      },
+      {
+        "input": "12",
+        "expectedOutput": "Fee: 100",
+        "explanation": "Age 12 belongs to the regular-fee group.",
+        "expected": "Fee: 100",
+        "output": "Fee: 100"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "0",
+        "expectedOutput": "Fee: 50",
+        "expected": "Fee: 50",
+        "output": "Fee: 50"
+      },
+      {
+        "input": "10",
+        "expectedOutput": "Fee: 50",
+        "expected": "Fee: 50",
+        "output": "Fee: 50"
+      },
+      {
+        "input": "11",
+        "expectedOutput": "Fee: 50",
+        "expected": "Fee: 50",
+        "output": "Fee: 50"
+      },
+      {
+        "input": "12",
+        "expectedOutput": "Fee: 100",
+        "expected": "Fee: 100",
+        "output": "Fee: 100"
+      },
+      {
+        "input": "70",
+        "expectedOutput": "Fee: 100",
+        "expected": "Fee: 100",
+        "output": "Fee: 100"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "title": "Warehouse Unit Converter",
+    "difficulty": "Medium",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 15: switch and Menu-Driven Programming",
+    "description": "A warehouse converter has three menu choices: 1 converts centimeters to meters by dividing by 100; 2 converts kilograms to grams by multiplying by 1000; 3 converts Celsius to Fahrenheit using value * 9 / 5 + 32. Use a switch statement. For any other choice, print Invalid choice. Print valid results to two decimal places.",
+    "inputFormat": "An integer choice followed by a floating-point value.",
+    "outputFormat": "Result: <value> or Invalid choice",
+    "constraints": "-100000.0 <= value <= 100000.0\nchoice is an integer",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "1 250",
+        "expectedOutput": "Result: 2.50",
+        "explanation": "250 centimeters equals 2.50 meters.",
+        "expected": "Result: 2.50",
+        "output": "Result: 2.50"
+      },
+      {
+        "input": "3 0",
+        "expectedOutput": "Result: 32.00",
+        "explanation": "Zero Celsius equals 32 Fahrenheit.",
+        "expected": "Result: 32.00",
+        "output": "Result: 32.00"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "2 1.25",
+        "expectedOutput": "Result: 1250.00",
+        "expected": "Result: 1250.00",
+        "output": "Result: 1250.00"
+      },
+      {
+        "input": "3 100",
+        "expectedOutput": "Result: 212.00",
+        "expected": "Result: 212.00",
+        "output": "Result: 212.00"
+      },
+      {
+        "input": "1 0",
+        "expectedOutput": "Result: 0.00",
+        "expected": "Result: 0.00",
+        "output": "Result: 0.00"
+      },
+      {
+        "input": "9 10",
+        "expectedOutput": "Invalid choice",
+        "expected": "Invalid choice",
+        "output": "Invalid choice"
+      },
+      {
+        "input": "2 0",
+        "expectedOutput": "Result: 0.00",
+        "expected": "Result: 0.00",
+        "output": "Result: 0.00"
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "title": "Menu-Based Utility Bill Calculator",
+    "difficulty": "Hard",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "catTopic": "Lecture 15: switch, Menu-Driven Programming, and Decision Logic",
+    "description": "A utility desk supports two customer types. Use a switch on customer_type. Residential customers (type 1) pay 2 per unit for the first 100 units, 3 per unit for units 101-200, and 5 per unit above 200. Commercial customers (type 2) pay 4, 5, and 7 per unit in those same progressive ranges. If the type is not 1 or 2, print INVALID TYPE. Otherwise print the total bill to two decimal places.",
+    "inputFormat": "Two integers: customer_type units_used.",
+    "outputFormat": "Bill: <amount> or INVALID TYPE",
+    "constraints": "customer_type is an integer\n0 <= units_used <= 10000",
+    "templateC": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
+    "sampleCases": [
+      {
+        "input": "1 250",
+        "expectedOutput": "Bill: 750.00",
+        "explanation": "Residential bill: 100*2 + 100*3 + 50*5.",
+        "expected": "Bill: 750.00",
+        "output": "Bill: 750.00"
+      },
+      {
+        "input": "2 50",
+        "expectedOutput": "Bill: 200.00",
+        "explanation": "Commercial usage is within the first slab: 50*4.",
+        "expected": "Bill: 200.00",
+        "output": "Bill: 200.00"
+      }
+    ],
+    "hiddenCases": [
+      {
+        "input": "1 0",
+        "expectedOutput": "Bill: 0.00",
+        "expected": "Bill: 0.00",
+        "output": "Bill: 0.00"
+      },
+      {
+        "input": "1 100",
+        "expectedOutput": "Bill: 200.00",
+        "expected": "Bill: 200.00",
+        "output": "Bill: 200.00"
+      },
+      {
+        "input": "1 200",
+        "expectedOutput": "Bill: 500.00",
+        "expected": "Bill: 500.00",
+        "output": "Bill: 500.00"
+      },
+      {
+        "input": "2 150",
+        "expectedOutput": "Bill: 650.00",
+        "expected": "Bill: 650.00",
+        "output": "Bill: 650.00"
+      },
+      {
+        "input": "2 201",
+        "expectedOutput": "Bill: 907.00",
+        "expected": "Bill: 907.00",
+        "output": "Bill: 907.00"
+      }
+    ]
+  }
+]
