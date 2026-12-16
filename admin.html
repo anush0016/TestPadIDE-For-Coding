@@ -6,6 +6,7 @@
   <title>TestPad — Instructor Studio</title>
   <!-- No indexing meta — keeps this page hidden from search engines -->
   <meta name="robots" content="noindex, nofollow">
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- Firebase Realtime Database SDK -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -19,26 +20,7 @@
       tab-size: 4;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     }
-    @keyframes slideFadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes popIn { 0% { opacity: 0; transform: scale(.94) translateY(6px); } 70% { transform: scale(1.015); } 100% { opacity: 1; transform: none; } }
-    @keyframes panelIn { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: none; } }
-    @keyframes liveRing { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.6); } 100% { box-shadow: 0 0 0 9px rgba(52,211,153,0); } }
-    @keyframes flashNew { 0% { background: rgba(245,158,11,.25); } 100% { background: transparent; } }
-    .animate-slide-up { animation: slideFadeUp .35s cubic-bezier(.16,1,.3,1) both; }
-    .animate-pop-in { animation: popIn .32s cubic-bezier(.16,1,.3,1) both; }
-    .panel-in { animation: panelIn .35s cubic-bezier(.16,1,.3,1) both; }
-    .live-dot { animation: liveRing 1.6s ease-out infinite; }
-    .flash-new { animation: flashNew 2.2s ease-out both; }
-    .log-row { transition: background .2s ease, transform .2s ease; cursor: pointer; }
-    .log-row:hover { background: rgba(30,41,59,.7); transform: translateX(2px); }
-    .log-row.sel { background: rgba(120,53,15,.28); box-shadow: inset 3px 0 0 #f59e0b; }
-    .stu-row { transition: background .2s ease, transform .2s ease, border-color .2s ease; cursor: pointer; }
-    .stu-row:hover { background: rgba(30,41,59,.8); transform: translateY(-1px); }
-    .stu-row.sel { border-color: #f59e0b; background: rgba(120,53,15,.2); }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
   </style>
-  <!-- Tailwind is pre-built into tailwind.css (no CDN needed). Keep this file next to the HTML files when you deploy. -->
-  <link rel="stylesheet" href="tailwind.css?v=2">
 </head>
 <body class="bg-slate-950 text-slate-100 h-screen flex flex-col font-sans overflow-hidden select-none">
 
@@ -61,7 +43,7 @@
           <i class="fa-solid fa-shield-halved text-2xl"></i>
         </div>
         <h2 class="text-2xl font-black tracking-tight text-white">Admin <span class="text-amber-400">Studio</span></h2>
-        <p class="text-xs text-slate-400 mt-1">Instructor access — TestPad IDE</p>
+        <p class="text-xs text-slate-400 mt-1">Instructor-only access — Chitkara University</p>
         <p class="text-[10px] text-slate-600 mt-1">This page is not linked publicly</p>
       </div>
 
@@ -124,14 +106,6 @@
       </div>
 
       <div class="flex items-center space-x-2.5 text-xs">
-        <!-- Student Activity -->
-        <button onclick="openLogs()" id="btnLogs"
-          class="relative flex items-center space-x-1.5 px-3 py-1.5 bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/80 rounded-md transition font-medium">
-          <i class="fa-solid fa-satellite-dish text-[11px]"></i>
-          <span>Student Activity</span>
-          <span id="logsBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold items-center justify-center animate-pop-in">0</span>
-        </button>
-
         <!-- Cloud Sync Button -->
         <button onclick="openCloudModal()" id="btnCloudSync"
           class="flex items-center space-x-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-md transition font-medium">
@@ -330,49 +304,6 @@
       </main>
     </div>
 
-    <!-- ================= STUDENT ACTIVITY PANEL ================= -->
-    <div id="logsPanel" class="hidden fixed inset-0 z-40 bg-slate-950 flex-col">
-      <header class="h-14 shrink-0 bg-slate-900 border-b border-slate-800 px-5 flex items-center justify-between">
-        <div class="flex items-center space-x-3">
-          <div class="flex items-center space-x-2 text-amber-400 font-extrabold">
-            <i class="fa-solid fa-satellite-dish"></i><span>Live Student Activity</span>
-          </div>
-          <span id="logsConn" class="px-2 py-0.5 rounded text-[10px] font-bold border bg-yellow-950 text-yellow-400 border-yellow-800">Local mode</span>
-        </div>
-        <div class="flex items-center space-x-2 text-xs">
-          <div class="hidden lg:flex items-center space-x-2 mr-2" id="logsStats"></div>
-          <button onclick="exportLogsCsv()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-md transition font-medium"><i class="fa-solid fa-file-csv text-emerald-400 mr-1.5"></i>Export CSV</button>
-          <button onclick="clearAllLogs()" class="px-3 py-1.5 bg-red-950/60 hover:bg-red-900/60 text-red-300 border border-red-800/80 rounded-md transition font-medium"><i class="fa-solid fa-trash-can mr-1.5"></i>Clear</button>
-          <button onclick="closeLogs()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-md transition font-medium"><i class="fa-solid fa-xmark mr-1.5"></i>Close</button>
-        </div>
-      </header>
-
-      <div class="flex-1 flex overflow-hidden">
-        <!-- Students -->
-        <aside class="w-80 shrink-0 border-r border-slate-800 bg-slate-900/60 flex flex-col">
-          <div class="p-3 border-b border-slate-800">
-            <input id="stuSearch" oninput="renderStudentList()" placeholder="Search name or ID..."
-              class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-amber-500">
-          </div>
-          <div id="studentList" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
-        </aside>
-
-        <!-- Feed -->
-        <section class="flex-1 min-w-0 flex flex-col border-r border-slate-800">
-          <div class="px-4 py-2.5 border-b border-slate-800 flex items-center justify-between bg-slate-900/40">
-            <div class="flex items-center space-x-1.5 text-[11px]" id="feedFilters"></div>
-            <button id="feedClear" onclick="selectStudent(null)" class="hidden text-[11px] text-amber-400 hover:text-amber-300"><i class="fa-solid fa-filter-circle-xmark mr-1"></i>Showing one student — show all</button>
-          </div>
-          <div id="logFeed" class="flex-1 overflow-y-auto divide-y divide-slate-800/60"></div>
-        </section>
-
-        <!-- Detail -->
-        <section class="w-[28rem] shrink-0 bg-slate-900/40 flex flex-col overflow-hidden">
-          <div id="logDetail" class="flex-1 overflow-y-auto p-4 text-xs"></div>
-        </section>
-      </div>
-    </div>
-
     <!-- ================= CLOUD SYNC SETTINGS MODAL ================= -->
     <div id="cloudModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl relative">
@@ -412,12 +343,6 @@
             <button onclick="clearFirebaseConfig()" class="text-xs text-slate-500 hover:text-red-400">Disconnect</button>
           </div>
 
-          <div class="p-2.5 bg-amber-950/30 border border-amber-800/60 rounded-lg space-y-1.5">
-            <p class="text-[11px] text-amber-300 font-semibold"><i class="fa-solid fa-satellite-dish mr-1"></i>To receive student logs from other devices</p>
-            <p class="text-[10px] text-slate-400">Students' browsers need the same Firebase URL. Download this file and put it in the same Netlify folder as <code class="text-slate-300">index.html</code>, then re-deploy once.</p>
-            <button onclick="exportFirebaseConfigJson()" class="w-full py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-800/60 font-semibold rounded-md text-xs transition"><i class="fa-solid fa-file-arrow-down mr-1.5"></i>Download firebase-config.json</button>
-          </div>
-
           <div class="text-[10px] text-slate-500 bg-slate-950 p-2.5 rounded border border-slate-800/60 space-y-1">
             <p class="font-semibold text-slate-400">How to get a free Firebase URL in 1 minute:</p>
             <p>1. Go to <a href="https://console.firebase.google.com" target="_blank" class="text-amber-400 underline">console.firebase.google.com</a> & click "Create a project".</p>
@@ -449,7 +374,7 @@
       password: "chitkara@cat1"
     };
 
-    const STORE_KEY = 'testpad_questions_cat1_v2';
+    const STORE_KEY = 'testpad_questions_v3';
 
     // ======================= DEFAULT 10 CAT-1 QUESTIONS =======================
     const defaultQuestions = [
@@ -472,18 +397,18 @@
           {input:"8.25 110.00 15.5 12.50",expected:"Base: 907.50 | VAT: 140.66 | Total: 1060.66"}
         ],
         templates:{
-          c:`#include <stdio.h>\n\nint main() {\n    \n    return 0;\n}\n`
+          c:`// Q1: Automated Fuel Dispenser & Invoice Auditor\n// CAT-1 Syllabus: Basic I/O, Arithmetic Expressions\n#include <stdio.h>\n\nint main() {\n    float litres, pricePerLitre, vatRate, fixedSurcharge;\n    scanf("%f %f %f %f", &litres, &pricePerLitre, &vatRate, &fixedSurcharge);\n\n    float baseCost = litres * pricePerLitre;\n    float vatAmount = baseCost * (vatRate / 100.0f);\n    float totalInvoice = baseCost + vatAmount + fixedSurcharge;\n\n    printf("Base: %.2f | VAT: %.2f | Total: %.2f\\n", baseCost, vatAmount, totalInvoice);\n    return 0;\n}`
         }
       },
-      {id:"cat1-q2",srNo:2,title:"2. Banknote Denomination Dispenser",difficulty:"Easy",timeLimit:1000,memoryLimit:256,catTopic:"Integer Division (/) & Modulus (%)",description:`An automated teller counter must break down an exact cash withdrawal into the minimal count of standard Indian currency notes: ₹500, ₹200, ₹100, ₹50, ₹20, and ₹10.\n\nUsing only integer division (/) and modulus (%) operators without any loops, compute and display the quantity of each banknote required.`,inputFormat:"A single integer N (multiple of 10).",outputFormat:"500:<c500> 200:<c200> 100:<c100> 50:<c50> 20:<c20> 10:<c10>",constraints:"10 <= N <= 100000\nN % 10 == 0",sampleCases:[{input:"3870",expected:"500:7 200:1 100:1 50:1 20:1 10:0",explanation:"3870 = 7*500 + 1*200 + 1*100 + 1*50 + 1*20 + 0*10."},{input:"890",expected:"500:1 200:1 100:1 50:1 20:2 10:0",explanation:"890 = 1*500 + 1*200 + 1*100 + 1*50 + 2*20."}],hiddenCases:[{input:"500",expected:"500:1 200:0 100:0 50:0 20:0 10:0"},{input:"2360",expected:"500:4 200:1 100:1 50:1 20:0 10:1"},{input:"40",expected:"500:0 200:0 100:0 50:0 20:2 10:0"},{input:"1000",expected:"500:2 200:0 100:0 50:0 20:0 10:0"},{input:"1730",expected:"500:3 200:1 100:0 50:0 20:1 10:1"}],templates:{c:`#include <stdio.h>\n\nint main() {\n    \n    return 0;\n}\n`}},
-      {id:"cat1-q3",srNo:3,title:"3. Drone Flight Telemetry & Equations of Motion",difficulty:"Easy",timeLimit:1000,memoryLimit:256,catTopic:"math.h & Kinematic Equations",description:`A payload delivery drone launches with initial velocity u (m/s) and accelerates at constant rate a (m/s²) for t seconds.\n\nUsing kinematic equations:\n  1. Final Velocity: v = u + a * t\n  2. Total Distance: s = u * t + 0.5 * a * t²\n\nCompute and print the final velocity and total displacement to 2 decimal places.`,inputFormat:"Three space-separated floats: u, a, and t.",outputFormat:"Velocity: <v> m/s | Distance: <s> m",constraints:"0.0 <= u <= 100.0\n-10.0 <= a <= 25.0\n0.0 <= t <= 60.0",sampleCases:[{input:"5.0 2.5 10.0",expected:"Velocity: 30.00 m/s | Distance: 175.00 m",explanation:"v = 5 + 2.5*10 = 30; s = 5*10 + 0.5*2.5*100 = 175."},{input:"0.0 9.8 4.0",expected:"Velocity: 39.20 m/s | Distance: 78.40 m",explanation:"v = 39.2; s = 0.5*9.8*16 = 78.4."}],hiddenCases:[{input:"12.5 0.0 15.0",expected:"Velocity: 12.50 m/s | Distance: 187.50 m"},{input:"20.0 -2.0 5.0",expected:"Velocity: 10.00 m/s | Distance: 75.00 m"},{input:"3.2 1.4 6.5",expected:"Velocity: 12.30 m/s | Distance: 50.38 m"},{input:"0.0 3.0 12.0",expected:"Velocity: 36.00 m/s | Distance: 216.00 m"},{input:"15.5 4.5 8.0",expected:"Velocity: 51.50 m/s | Distance: 268.00 m"}],templates:{c:`#include <stdio.h>\n\nint main() {\n    \n    return 0;\n}\n`}},
-      {id:"cat1-q4",srNo:4,title:"4. Green Energy Dual-Tariff Meter",difficulty:"Medium",timeLimit:1000,memoryLimit:256,catTopic:"Conditional / Ternary Operator (?:)",description:`A smart solar grid charges electricity using tiered pricing — evaluated strictly through the ternary operator (?:) without if-else:\n- First 100 units: ₹3.00/unit\n- Units beyond 100: ₹5.50/unit (excess portion only)\n- If solar active (solarActive == 1): flat ₹50 green rebate (net cannot drop below ₹0.00).\n\nCompute the net payable electricity bill to 2 decimal places.`,inputFormat:"Two integers: units and solarActive (0 or 1).",outputFormat:"Bill: <amount>",constraints:"0 <= units <= 1000\nsolarActive ∈ {0, 1}",sampleCases:[{input:"160 1",expected:"Bill: 580.00",explanation:"100*3=300, 60*5.5=330, Gross=630, Rebate=-50, Net=580."},{input:"80 0",expected:"Bill: 240.00",explanation:"80*3=240, No rebate."}],hiddenCases:[{input:"100 0",expected:"Bill: 300.00"},{input:"100 1",expected:"Bill: 250.00"},{input:"200 0",expected:"Bill: 850.00"},{input:"10 1",expected:"Bill: 0.00"},{input:"250 1",expected:"Bill: 1075.00"}],templates:{c:`#include <stdio.h>\n\nint main() {\n    \n    return 0;\n}\n`}},
-      {id:"cat1-q5",srNo:5,title:"5. Deep-Space Life Support Countdown Parser",difficulty:"Easy",timeLimit:1000,memoryLimit:256,catTopic:"Integer Arithmetic & Formatted I/O (%02d)",description:`An orbital space station transponder transmits remaining oxygen supply time as a single integer in total seconds. Ground control must parse this into:\n\n  Days : Hours : Minutes : Seconds\n\nUsing only arithmetic operators, display with 2-digit zero-padding (%02d).\n- 1 day = 86400 seconds\n- 1 hour = 3600 seconds\n- 1 minute = 60 seconds`,inputFormat:"A single non-negative integer: total seconds.",outputFormat:"<DD>:<HH>:<MM>:<SS>",constraints:"0 <= totalSeconds <= 2000000",sampleCases:[{input:"190845",expected:"02:05:00:45",explanation:"2 days + 5 hrs + 0 mins + 45 secs."},{input:"3665",expected:"00:01:01:05",explanation:"0 days + 1 hr + 1 min + 5 secs."}],hiddenCases:[{input:"86400",expected:"01:00:00:00"},{input:"59",expected:"00:00:00:59"},{input:"3599",expected:"00:00:59:59"},{input:"1000000",expected:"11:13:46:40"},{input:"0",expected:"00:00:00:00"}],templates:{c:`#include <stdio.h>\n\nint main() {\n    \n    return 0;\n}\n`}},
-      {id:"cat1-q6",srNo:6,title:"6. Civil Guy-Wire Tension & Diagonal Calculator",difficulty:"Medium",timeLimit:1000,memoryLimit:256,catTopic:"math.h — sqrt(), compound formulas",description:`Civil engineers anchoring a tower measure horizontal span b, vertical height p, wind coefficient a, and soil load c.\n\nUsing <math.h>:\n  1. Cable Length: H = sqrt(b² + p²)\n  2. Anchor Tension: T = 2*a + sqrt(b) + 9*c\n\nOutput H and T to 2 decimal places.`,inputFormat:"Four space-separated floats: a, b, c, p.",outputFormat:"Cable: <H> m | Tension: <T> kN",constraints:"0.0 <= a <= 50.0\n1.0 <= b <= 200.0\n0.0 <= c <= 20.0\n1.0 <= p <= 200.0",sampleCases:[{input:"4.5 16.0 2.0 12.0",expected:"Cable: 20.00 m | Tension: 31.00 kN",explanation:"H=sqrt(256+144)=20; T=9+4+18=31."},{input:"2.0 9.0 1.5 12.0",expected:"Cable: 15.00 m | Tension: 20.50 kN",explanation:"H=15; T=4+3+13.5=20.5."}],hiddenCases:[{input:"1.0 4.0 0.5 3.0",expected:"Cable: 5.00 m | Tension: 8.50 kN"},{input:"5.0 25.0 3.0 60.0",expected:"Cable: 65.00 m | Tension: 42.00 kN"},{input:"0.0 36.0 2.0 48.0",expected:"Cable: 60.00 m | Tension: 24.00 kN"},{input:"3.5 49.0 1.2 24.0",expected:"Cable: 54.56 m | Tension: 24.80 kN"},{input:"6.0 64.0 4.0 36.0",expected:"Cable: 73.43 m | Tension: 56.00 kN"}],templates:{c:`#include <stdio.h>\n#include <math.h>\n\nint main() {\n    \n    return 0;\n}\n`}},
-      {id:"cat1-q7",srNo:7,title:"7. ECU 8-Bit Fault Register & Diagnostic Masker",difficulty:"Medium",timeLimit:1000,memoryLimit:256,catTopic:"Bitwise Operators (&, |, ^, <<, >>)",description:`An automotive ECU encodes sensor alerts into an 8-bit register.\n\nGiven status register and bit index k:\n1. Test bit k — print ACTIVE if set, NORMAL if clear. Use bitwise AND (&) with (1 << k).\n2. Toggle bit k using XOR (^) with (1 << k). Print new decimal register value.`,inputFormat:"Two integers: status (0-255) and k (0-7).",outputFormat:"Sensor <k>: <ACTIVE/NORMAL> | New Register: <newVal>",constraints:"0 <= status <= 255\n0 <= k <= 7",sampleCases:[{input:"11 2",expected:"Sensor 2: NORMAL | New Register: 15",explanation:"11=00001011. Bit 2=0. Toggle → 00001111=15."},{input:"7 0",expected:"Sensor 0: ACTIVE | New Register: 6",explanation:"7=00000111. Bit 0=1. Toggle → 00000110=6."}],hiddenCases:[{input:"15 3",expected:"Sensor 3: ACTIVE | New Register: 7"},{input:"0 1",expected:"Sensor 1: NORMAL | New Register: 2"},{input:"255 7",expected:"Sensor 7: ACTIVE | New Register: 127"},{input:"64 6",expected:"Sensor 6: ACTIVE | New Register: 0"},{input:"32 0",expected:"Sensor 0: NORMAL | New Register: 33"}],templates:{c:`#include <stdio.h>\n\nint main() {\n    \n    return 0;\n}\n`}},
-      {id:"cat1-q8",srNo:8,title:"8. Nuclear Core 3-Probe Temperature Arbiter",difficulty:"Medium",timeLimit:1000,memoryLimit:256,catTopic:"Nested Ternary Operators & Extremum",description:`A nuclear reactor monitors core temperature using 3 sensors: T1, T2, T3.\n\nWithout loops or if-else:\n1. Find Maximum using nested ternary.\n2. Find Minimum using nested ternary.\n3. Compute Spread = Max - Min.\n4. Spread > 5.0 → STATUS: SENSOR_FAULT; else → STATUS: STABLE.\n\nAll floats formatted to 2 decimal places.`,inputFormat:"Three space-separated floats: T1, T2, T3.",outputFormat:"Max: <max> | Min: <min> | Spread: <diff> | STATUS: <status>",constraints:"0.0 <= T1, T2, T3 <= 1500.0",sampleCases:[{input:"98.5 102.0 99.0",expected:"Max: 102.00 | Min: 98.50 | Spread: 3.50 | STATUS: STABLE",explanation:"Spread=3.50 ≤ 5.0."},{input:"95.0 101.5 98.0",expected:"Max: 101.50 | Min: 95.00 | Spread: 6.50 | STATUS: SENSOR_FAULT",explanation:"Spread=6.50 > 5.0."}],hiddenCases:[{input:"100.0 100.0 100.0",expected:"Max: 100.00 | Min: 100.00 | Spread: 0.00 | STATUS: STABLE"},{input:"88.0 94.0 91.0",expected:"Max: 94.00 | Min: 88.00 | Spread: 6.00 | STATUS: SENSOR_FAULT"},{input:"105.2 101.1 103.4",expected:"Max: 105.20 | Min: 101.10 | Spread: 4.10 | STATUS: STABLE"},{input:"75.0 82.5 77.0",expected:"Max: 82.50 | Min: 75.00 | Spread: 7.50 | STATUS: SENSOR_FAULT"},{input:"50.0 54.9 52.0",expected:"Max: 54.90 | Min: 50.00 | Spread: 4.90 | STATUS: STABLE"}],templates:{c:`#include <stdio.h>\n\nint main() {\n    \n    return 0;\n}\n`}},
-      {id:"cat1-q9",srNo:9,title:"9. Secure Terminal Case Inverter & ASCII Checksum",difficulty:"Easy",timeLimit:1000,memoryLimit:256,catTopic:"char Type, ASCII Arithmetic & Type Casting",description:`A security card scanner processes a 3-character badge code (c1, c2, c3) and salt:\n\n1. Invert case of each alphabetic char:\n   - Uppercase → lowercase (add 32)\n   - Lowercase → uppercase (subtract 32)\n   - Non-alphabetic: unchanged\n2. Checksum = ((int)c1 + (int)c2 + (int)c3) * salt  (using original values).\n\nPrint transformed chars and checksum.`,inputFormat:"Three characters followed by integer salt (space-separated).",outputFormat:"Transformed: <c1> <c2> <c3> | Checksum: <val>",constraints:"c1, c2, c3 are printable ASCII characters.\n1 <= salt <= 100",sampleCases:[{input:"a B ! 2",expected:"Transformed: A b ! | Checksum: 392",explanation:"(97+66+33)*2=196*2=392."},{input:"X y Z 5",expected:"Transformed: x Y z | Checksum: 1495",explanation:"(88+121+90)*5=299*5=1495."}],hiddenCases:[{input:"A B C 1",expected:"Transformed: a b c | Checksum: 198"},{input:"x y z 2",expected:"Transformed: X Y Z | Checksum: 726"},{input:"1 2 3 4",expected:"Transformed: 1 2 3 | Checksum: 600"},{input:"M n O 3",expected:"Transformed: m N o | Checksum: 798"},{input:"P # q 10",expected:"Transformed: p # Q | Checksum: 2280"}],templates:{c:`#include <stdio.h>\n\nint main() {\n    \n    return 0;\n}\n`}},
-      {id:"cat1-q10",srNo:10,title:"10. Air-Cargo Volumetric Weight & Sizeof Telemetry",difficulty:"Easy",timeLimit:1000,memoryLimit:256,catTopic:"sizeof Operator & #define Macro",description:`An airport freight scanner computes billable weight of a parcel (L, W, H in cm, weight M in kg):\n\n1. Volumetric Weight = (L * W * H) / 5000.0  (using #define macro)\n2. Billable Weight = max(Volumetric, M)  (using ternary operator)\n3. Architecture Telemetry: Report sizeof(short), sizeof(int), sizeof(double) in format "<s>B-<i>B-<d>B".\n\nOutput all values to 2 decimal places.`,inputFormat:"Four space-separated floats: L, W, H, M.",outputFormat:"Volumetric: <vol> kg | Billable: <billable> kg | Telemetry: <sB>-<iB>-<dB>B",constraints:"1.0 <= L, W, H <= 300.0\n0.1 <= M <= 500.0",sampleCases:[{input:"50.0 40.0 30.0 10.5",expected:"Volumetric: 12.00 kg | Billable: 12.00 kg | Telemetry: 2B-4B-8B",explanation:"Vol=12; Billable=max(12,10.5)=12."},{input:"20.0 15.0 10.0 5.0",expected:"Volumetric: 0.60 kg | Billable: 5.00 kg | Telemetry: 2B-4B-8B",explanation:"Vol=0.60; Billable=5."}],hiddenCases:[{input:"100.0 50.0 50.0 45.0",expected:"Volumetric: 50.00 kg | Billable: 50.00 kg | Telemetry: 2B-4B-8B"},{input:"10.0 10.0 10.0 1.0",expected:"Volumetric: 0.20 kg | Billable: 1.00 kg | Telemetry: 2B-4B-8B"},{input:"60.0 60.0 60.0 40.0",expected:"Volumetric: 43.20 kg | Billable: 43.20 kg | Telemetry: 2B-4B-8B"},{input:"80.0 30.0 25.0 15.0",expected:"Volumetric: 12.00 kg | Billable: 15.00 kg | Telemetry: 2B-4B-8B"},{input:"25.0 20.0 10.0 0.8",expected:"Volumetric: 1.00 kg | Billable: 1.00 kg | Telemetry: 2B-4B-8B"}],templates:{c:`#include <stdio.h>\n\nint main() {\n    \n    return 0;\n}\n`}}
+      {id:"cat1-q2",srNo:2,title:"2. Banknote Denomination Dispenser",difficulty:"Easy",timeLimit:1000,memoryLimit:256,catTopic:"Integer Division (/) & Modulus (%)",description:`An automated teller counter must break down an exact cash withdrawal into the minimal count of standard Indian currency notes: ₹500, ₹200, ₹100, ₹50, ₹20, and ₹10.\n\nUsing only integer division (/) and modulus (%) operators without any loops, compute and display the quantity of each banknote required.`,inputFormat:"A single integer N (multiple of 10).",outputFormat:"500:<c500> 200:<c200> 100:<c100> 50:<c50> 20:<c20> 10:<c10>",constraints:"10 <= N <= 100000\nN % 10 == 0",sampleCases:[{input:"3870",expected:"500:7 200:1 100:1 50:1 20:1 10:0",explanation:"3870 = 7*500 + 1*200 + 1*100 + 1*50 + 1*20 + 0*10."},{input:"890",expected:"500:1 200:1 100:1 50:1 20:2 10:0",explanation:"890 = 1*500 + 1*200 + 1*100 + 1*50 + 2*20."}],hiddenCases:[{input:"500",expected:"500:1 200:0 100:0 50:0 20:0 10:0"},{input:"2360",expected:"500:4 200:1 100:1 50:1 20:0 10:1"},{input:"40",expected:"500:0 200:0 100:0 50:0 20:2 10:0"},{input:"1000",expected:"500:2 200:0 100:0 50:0 20:0 10:0"},{input:"1730",expected:"500:3 200:1 100:0 50:0 20:1 10:1"}],templates:{c:`// Q2: Banknote Denomination Dispenser\n#include <stdio.h>\nint main() {\n    int amount; scanf("%d",&amount);\n    int n500=amount/500; amount%=500; int n200=amount/200; amount%=200;\n    int n100=amount/100; amount%=100; int n50=amount/50; amount%=50;\n    int n20=amount/20; amount%=20; int n10=amount/10;\n    printf("500:%d 200:%d 100:%d 50:%d 20:%d 10:%d\\n",n500,n200,n100,n50,n20,n10);\n    return 0;\n}`}},
+      {id:"cat1-q3",srNo:3,title:"3. Drone Flight Telemetry & Equations of Motion",difficulty:"Easy",timeLimit:1000,memoryLimit:256,catTopic:"math.h & Kinematic Equations",description:`A payload delivery drone launches with initial velocity u (m/s) and accelerates at constant rate a (m/s²) for t seconds.\n\nUsing kinematic equations:\n  1. Final Velocity: v = u + a * t\n  2. Total Distance: s = u * t + 0.5 * a * t²\n\nCompute and print the final velocity and total displacement to 2 decimal places.`,inputFormat:"Three space-separated floats: u, a, and t.",outputFormat:"Velocity: <v> m/s | Distance: <s> m",constraints:"0.0 <= u <= 100.0\n-10.0 <= a <= 25.0\n0.0 <= t <= 60.0",sampleCases:[{input:"5.0 2.5 10.0",expected:"Velocity: 30.00 m/s | Distance: 175.00 m",explanation:"v = 5 + 2.5*10 = 30; s = 5*10 + 0.5*2.5*100 = 175."},{input:"0.0 9.8 4.0",expected:"Velocity: 39.20 m/s | Distance: 78.40 m",explanation:"v = 39.2; s = 0.5*9.8*16 = 78.4."}],hiddenCases:[{input:"12.5 0.0 15.0",expected:"Velocity: 12.50 m/s | Distance: 187.50 m"},{input:"20.0 -2.0 5.0",expected:"Velocity: 10.00 m/s | Distance: 75.00 m"},{input:"3.2 1.4 6.5",expected:"Velocity: 12.30 m/s | Distance: 50.38 m"},{input:"0.0 3.0 12.0",expected:"Velocity: 36.00 m/s | Distance: 216.00 m"},{input:"15.5 4.5 8.0",expected:"Velocity: 51.50 m/s | Distance: 268.00 m"}],templates:{c:`// Q3: Drone Telemetry — Equations of Motion\n#include <stdio.h>\nint main() {\n    float u,a,t; scanf("%f %f %f",&u,&a,&t);\n    float v=u+a*t, s=u*t+0.5f*a*t*t;\n    printf("Velocity: %.2f m/s | Distance: %.2f m\\n",v,s);\n    return 0;\n}`}},
+      {id:"cat1-q4",srNo:4,title:"4. Green Energy Dual-Tariff Meter",difficulty:"Medium",timeLimit:1000,memoryLimit:256,catTopic:"Conditional / Ternary Operator (?:)",description:`A smart solar grid charges electricity using tiered pricing — evaluated strictly through the ternary operator (?:) without if-else:\n- First 100 units: ₹3.00/unit\n- Units beyond 100: ₹5.50/unit (excess portion only)\n- If solar active (solarActive == 1): flat ₹50 green rebate (net cannot drop below ₹0.00).\n\nCompute the net payable electricity bill to 2 decimal places.`,inputFormat:"Two integers: units and solarActive (0 or 1).",outputFormat:"Bill: <amount>",constraints:"0 <= units <= 1000\nsolarActive ∈ {0, 1}",sampleCases:[{input:"160 1",expected:"Bill: 580.00",explanation:"100*3=300, 60*5.5=330, Gross=630, Rebate=-50, Net=580."},{input:"80 0",expected:"Bill: 240.00",explanation:"80*3=240, No rebate."}],hiddenCases:[{input:"100 0",expected:"Bill: 300.00"},{input:"100 1",expected:"Bill: 250.00"},{input:"200 0",expected:"Bill: 850.00"},{input:"10 1",expected:"Bill: 0.00"},{input:"250 1",expected:"Bill: 1075.00"}],templates:{c:`// Q4: Green Energy Dual-Tariff Meter\n#include <stdio.h>\nint main() {\n    int units,sol; scanf("%d %d",&units,&sol);\n    float gross=(units<=100)?(units*3.0f):(300.0f+(units-100)*5.5f);\n    float net=(sol==1)?(gross-50.0f):gross;\n    net=(net<0.0f)?0.0f:net;\n    printf("Bill: %.2f\\n",net);\n    return 0;\n}`}},
+      {id:"cat1-q5",srNo:5,title:"5. Deep-Space Life Support Countdown Parser",difficulty:"Easy",timeLimit:1000,memoryLimit:256,catTopic:"Integer Arithmetic & Formatted I/O (%02d)",description:`An orbital space station transponder transmits remaining oxygen supply time as a single integer in total seconds. Ground control must parse this into:\n\n  Days : Hours : Minutes : Seconds\n\nUsing only arithmetic operators, display with 2-digit zero-padding (%02d).\n- 1 day = 86400 seconds\n- 1 hour = 3600 seconds\n- 1 minute = 60 seconds`,inputFormat:"A single non-negative integer: total seconds.",outputFormat:"<DD>:<HH>:<MM>:<SS>",constraints:"0 <= totalSeconds <= 2000000",sampleCases:[{input:"190845",expected:"02:05:00:45",explanation:"2 days + 5 hrs + 0 mins + 45 secs."},{input:"3665",expected:"00:01:01:05",explanation:"0 days + 1 hr + 1 min + 5 secs."}],hiddenCases:[{input:"86400",expected:"01:00:00:00"},{input:"59",expected:"00:00:00:59"},{input:"3599",expected:"00:00:59:59"},{input:"1000000",expected:"11:13:46:40"},{input:"0",expected:"00:00:00:00"}],templates:{c:`// Q5: Deep-Space Countdown Parser\n#include <stdio.h>\nint main() {\n    int s; scanf("%d",&s);\n    int d=s/86400; s%=86400; int h=s/3600; s%=3600; int m=s/60; s%=60;\n    printf("%02d:%02d:%02d:%02d\\n",d,h,m,s);\n    return 0;\n}`}},
+      {id:"cat1-q6",srNo:6,title:"6. Civil Guy-Wire Tension & Diagonal Calculator",difficulty:"Medium",timeLimit:1000,memoryLimit:256,catTopic:"math.h — sqrt(), compound formulas",description:`Civil engineers anchoring a tower measure horizontal span b, vertical height p, wind coefficient a, and soil load c.\n\nUsing <math.h>:\n  1. Cable Length: H = sqrt(b² + p²)\n  2. Anchor Tension: T = 2*a + sqrt(b) + 9*c\n\nOutput H and T to 2 decimal places.`,inputFormat:"Four space-separated floats: a, b, c, p.",outputFormat:"Cable: <H> m | Tension: <T> kN",constraints:"0.0 <= a <= 50.0\n1.0 <= b <= 200.0\n0.0 <= c <= 20.0\n1.0 <= p <= 200.0",sampleCases:[{input:"4.5 16.0 2.0 12.0",expected:"Cable: 20.00 m | Tension: 31.00 kN",explanation:"H=sqrt(256+144)=20; T=9+4+18=31."},{input:"2.0 9.0 1.5 12.0",expected:"Cable: 15.00 m | Tension: 20.50 kN",explanation:"H=15; T=4+3+13.5=20.5."}],hiddenCases:[{input:"1.0 4.0 0.5 3.0",expected:"Cable: 5.00 m | Tension: 8.50 kN"},{input:"5.0 25.0 3.0 60.0",expected:"Cable: 65.00 m | Tension: 42.00 kN"},{input:"0.0 36.0 2.0 48.0",expected:"Cable: 60.00 m | Tension: 24.00 kN"},{input:"3.5 49.0 1.2 24.0",expected:"Cable: 54.56 m | Tension: 24.80 kN"},{input:"6.0 64.0 4.0 36.0",expected:"Cable: 73.43 m | Tension: 56.00 kN"}],templates:{c:`// Q6: Civil Guy-Wire Tension Calculator\n#include <stdio.h>\n#include <math.h>\nint main() {\n    float a,b,c,p; scanf("%f %f %f %f",&a,&b,&c,&p);\n    float H=sqrtf(b*b+p*p), T=2.0f*a+sqrtf(b)+9.0f*c;\n    printf("Cable: %.2f m | Tension: %.2f kN\\n",H,T);\n    return 0;\n}`}},
+      {id:"cat1-q7",srNo:7,title:"7. ECU 8-Bit Fault Register & Diagnostic Masker",difficulty:"Medium",timeLimit:1000,memoryLimit:256,catTopic:"Bitwise Operators (&, |, ^, <<, >>)",description:`An automotive ECU encodes sensor alerts into an 8-bit register.\n\nGiven status register and bit index k:\n1. Test bit k — print ACTIVE if set, NORMAL if clear. Use bitwise AND (&) with (1 << k).\n2. Toggle bit k using XOR (^) with (1 << k). Print new decimal register value.`,inputFormat:"Two integers: status (0-255) and k (0-7).",outputFormat:"Sensor <k>: <ACTIVE/NORMAL> | New Register: <newVal>",constraints:"0 <= status <= 255\n0 <= k <= 7",sampleCases:[{input:"11 2",expected:"Sensor 2: NORMAL | New Register: 15",explanation:"11=00001011. Bit 2=0. Toggle → 00001111=15."},{input:"7 0",expected:"Sensor 0: ACTIVE | New Register: 6",explanation:"7=00000111. Bit 0=1. Toggle → 00000110=6."}],hiddenCases:[{input:"15 3",expected:"Sensor 3: ACTIVE | New Register: 7"},{input:"0 1",expected:"Sensor 1: NORMAL | New Register: 2"},{input:"255 7",expected:"Sensor 7: ACTIVE | New Register: 127"},{input:"64 6",expected:"Sensor 6: ACTIVE | New Register: 0"},{input:"32 0",expected:"Sensor 0: NORMAL | New Register: 33"}],templates:{c:`// Q7: ECU 8-Bit Fault Register\n#include <stdio.h>\nint main() {\n    int s,k; scanf("%d %d",&s,&k);\n    int mask=1<<k, isSet=(s&mask)!=0, newS=s^mask;\n    printf("Sensor %d: %s | New Register: %d\\n",k,isSet?"ACTIVE":"NORMAL",newS);\n    return 0;\n}`}},
+      {id:"cat1-q8",srNo:8,title:"8. Nuclear Core 3-Probe Temperature Arbiter",difficulty:"Medium",timeLimit:1000,memoryLimit:256,catTopic:"Nested Ternary Operators & Extremum",description:`A nuclear reactor monitors core temperature using 3 sensors: T1, T2, T3.\n\nWithout loops or if-else:\n1. Find Maximum using nested ternary.\n2. Find Minimum using nested ternary.\n3. Compute Spread = Max - Min.\n4. Spread > 5.0 → STATUS: SENSOR_FAULT; else → STATUS: STABLE.\n\nAll floats formatted to 2 decimal places.`,inputFormat:"Three space-separated floats: T1, T2, T3.",outputFormat:"Max: <max> | Min: <min> | Spread: <diff> | STATUS: <status>",constraints:"0.0 <= T1, T2, T3 <= 1500.0",sampleCases:[{input:"98.5 102.0 99.0",expected:"Max: 102.00 | Min: 98.50 | Spread: 3.50 | STATUS: STABLE",explanation:"Spread=3.50 ≤ 5.0."},{input:"95.0 101.5 98.0",expected:"Max: 101.50 | Min: 95.00 | Spread: 6.50 | STATUS: SENSOR_FAULT",explanation:"Spread=6.50 > 5.0."}],hiddenCases:[{input:"100.0 100.0 100.0",expected:"Max: 100.00 | Min: 100.00 | Spread: 0.00 | STATUS: STABLE"},{input:"88.0 94.0 91.0",expected:"Max: 94.00 | Min: 88.00 | Spread: 6.00 | STATUS: SENSOR_FAULT"},{input:"105.2 101.1 103.4",expected:"Max: 105.20 | Min: 101.10 | Spread: 4.10 | STATUS: STABLE"},{input:"75.0 82.5 77.0",expected:"Max: 82.50 | Min: 75.00 | Spread: 7.50 | STATUS: SENSOR_FAULT"},{input:"50.0 54.9 52.0",expected:"Max: 54.90 | Min: 50.00 | Spread: 4.90 | STATUS: STABLE"}],templates:{c:`// Q8: Nuclear Core Temperature Arbiter\n#include <stdio.h>\nint main() {\n    float T1,T2,T3; scanf("%f %f %f",&T1,&T2,&T3);\n    float mx=(T1>T2)?((T1>T3)?T1:T3):((T2>T3)?T2:T3);\n    float mn=(T1<T2)?((T1<T3)?T1:T3):((T2<T3)?T2:T3);\n    float sp=mx-mn;\n    printf("Max: %.2f | Min: %.2f | Spread: %.2f | STATUS: %s\\n",mx,mn,sp,(sp>5.0f)?"SENSOR_FAULT":"STABLE");\n    return 0;\n}`}},
+      {id:"cat1-q9",srNo:9,title:"9. Secure Terminal Case Inverter & ASCII Checksum",difficulty:"Easy",timeLimit:1000,memoryLimit:256,catTopic:"char Type, ASCII Arithmetic & Type Casting",description:`A security card scanner processes a 3-character badge code (c1, c2, c3) and salt:\n\n1. Invert case of each alphabetic char:\n   - Uppercase → lowercase (add 32)\n   - Lowercase → uppercase (subtract 32)\n   - Non-alphabetic: unchanged\n2. Checksum = ((int)c1 + (int)c2 + (int)c3) * salt  (using original values).\n\nPrint transformed chars and checksum.`,inputFormat:"Three characters followed by integer salt (space-separated).",outputFormat:"Transformed: <c1> <c2> <c3> | Checksum: <val>",constraints:"c1, c2, c3 are printable ASCII characters.\n1 <= salt <= 100",sampleCases:[{input:"a B ! 2",expected:"Transformed: A b ! | Checksum: 392",explanation:"(97+66+33)*2=196*2=392."},{input:"X y Z 5",expected:"Transformed: x Y z | Checksum: 1495",explanation:"(88+121+90)*5=299*5=1495."}],hiddenCases:[{input:"A B C 1",expected:"Transformed: a b c | Checksum: 198"},{input:"x y z 2",expected:"Transformed: X Y Z | Checksum: 747"},{input:"1 2 3 4",expected:"Transformed: 1 2 3 | Checksum: 600"},{input:"M n O 3",expected:"Transformed: m N o | Checksum: 864"},{input:"P # q 10",expected:"Transformed: p # Q | Checksum: 2280"}],templates:{c:`// Q9: Secure Terminal Case Inverter\n#include <stdio.h>\nint main() {\n    char c1,c2,c3; int salt;\n    scanf(" %c %c %c %d",&c1,&c2,&c3,&salt);\n    int checksum=((int)c1+(int)c2+(int)c3)*salt;\n    char t1=(c1>='A'&&c1<='Z')?(c1+32):((c1>='a'&&c1<='z')?(c1-32):c1);\n    char t2=(c2>='A'&&c2<='Z')?(c2+32):((c2>='a'&&c2<='z')?(c2-32):c2);\n    char t3=(c3>='A'&&c3<='Z')?(c3+32):((c3>='a'&&c3<='z')?(c3-32):c3);\n    printf("Transformed: %c %c %c | Checksum: %d\\n",t1,t2,t3,checksum);\n    return 0;\n}`}},
+      {id:"cat1-q10",srNo:10,title:"10. Air-Cargo Volumetric Weight & Sizeof Telemetry",difficulty:"Easy",timeLimit:1000,memoryLimit:256,catTopic:"sizeof Operator & #define Macro",description:`An airport freight scanner computes billable weight of a parcel (L, W, H in cm, weight M in kg):\n\n1. Volumetric Weight = (L * W * H) / 5000.0  (using #define macro)\n2. Billable Weight = max(Volumetric, M)  (using ternary operator)\n3. Architecture Telemetry: Report sizeof(short), sizeof(int), sizeof(double) in format "<s>B-<i>B-<d>B".\n\nOutput all values to 2 decimal places.`,inputFormat:"Four space-separated floats: L, W, H, M.",outputFormat:"Volumetric: <vol> kg | Billable: <billable> kg | Telemetry: <sB>-<iB>-<dB>B",constraints:"1.0 <= L, W, H <= 300.0\n0.1 <= M <= 500.0",sampleCases:[{input:"50.0 40.0 30.0 10.5",expected:"Volumetric: 12.00 kg | Billable: 12.00 kg | Telemetry: 2B-4B-8B",explanation:"Vol=12; Billable=max(12,10.5)=12."},{input:"20.0 15.0 10.0 5.0",expected:"Volumetric: 0.60 kg | Billable: 5.00 kg | Telemetry: 2B-4B-8B",explanation:"Vol=0.60; Billable=5."}],hiddenCases:[{input:"100.0 50.0 50.0 45.0",expected:"Volumetric: 50.00 kg | Billable: 50.00 kg | Telemetry: 2B-4B-8B"},{input:"10.0 10.0 10.0 1.0",expected:"Volumetric: 0.20 kg | Billable: 1.00 kg | Telemetry: 2B-4B-8B"},{input:"60.0 60.0 60.0 40.0",expected:"Volumetric: 43.20 kg | Billable: 43.20 kg | Telemetry: 2B-4B-8B"},{input:"80.0 30.0 25.0 15.0",expected:"Volumetric: 12.00 kg | Billable: 15.00 kg | Telemetry: 2B-4B-8B"},{input:"25.0 20.0 10.0 0.8",expected:"Volumetric: 1.00 kg | Billable: 1.00 kg | Telemetry: 2B-4B-8B"}],templates:{c:`// Q10: Air-Cargo Volumetric Weight & sizeof Telemetry\n#include <stdio.h>\n#define DIVISOR 5000.0f\nint main() {\n    float L,W,H,M; scanf("%f %f %f %f",&L,&W,&H,&M);\n    float v=(L*W*H)/DIVISOR, b=(v>M)?v:M;\n    printf("Volumetric: %.2f kg | Billable: %.2f kg | Telemetry: %zuB-%zuB-%zuB\\n",v,b,sizeof(short),sizeof(int),sizeof(double));\n    return 0;\n}`}}
     ];
 
     // ======================= MULTI-SOURCE SYNC & STORE =======================
@@ -508,7 +433,6 @@
               renderQuestionList();
             }
           });
-          attachCloudLogs();
         } catch(e) {
           console.warn("Firebase init error:", e);
           isCloudConnected = false;
@@ -594,7 +518,6 @@
     function loadStore() {
       questionsStore = JSON.parse(localStorage.getItem(STORE_KEY)) || defaultQuestions;
       initFirebaseIfAvailable();
-      startLogMonitor();
     }
 
     function saveStore() {
@@ -910,294 +833,6 @@
       ic.className = type==="success"?"fa-solid fa-circle-check text-emerald-400 text-base":type==="error"?"fa-solid fa-triangle-exclamation text-rose-400 text-base":"fa-solid fa-circle-info text-blue-400 text-base";
       t.classList.remove('-translate-y-28','opacity-0'); t.classList.add('translate-y-0','opacity-100');
       setTimeout(()=>{ t.classList.add('-translate-y-28','opacity-0'); t.classList.remove('translate-y-0','opacity-100'); }, 3000);
-    }
-
-    // ======================= STUDENT ACTIVITY MONITOR =======================
-    const LOG_LOCAL_KEY = 'testpad_logs_local', STU_LOCAL_KEY = 'testpad_students_local';
-    const pageLoadTs = Date.now();
-    const logEvents = [], logIds = new Set(), renderedIds = new Set();
-    let students = {}, selStudent = null, selEventId = null, detailQ = null, feedFilter = 'all';
-    let unreadCount = 0, logsOpen = false, logsStarted = false, cloudLogsAttached = false, renderQueued = false;
-
-    const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const stuKey = roll => String(roll || '').trim().replace(/[.#$\/\[\]\s]/g, '_').slice(0, 60);
-    const fmtTime = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    const isOnline = st => st && st.lastSeen && (Date.now() - st.lastSeen) < 90000;
-    const ago = ts => { const d = Math.max(0, Math.round((Date.now() - ts) / 1000)); return d < 60 ? d + 's ago' : d < 3600 ? Math.round(d / 60) + 'm ago' : Math.round(d / 3600) + 'h ago'; };
-
-    function startLogMonitor() {
-      if (logsStarted) { attachCloudLogs(); return; }
-      logsStarted = true;
-      loadLocalLogs();
-      if (syncChannel) {
-        syncChannel.addEventListener('message', ev => {
-          const d = ev.data;
-          if (d && d.type === 'STUDENT_LOG') {
-            if (d.student) mergeStudent(d.student);
-            if (d.event) ingestEvent(d.event);
-            scheduleRender();
-          }
-        });
-      }
-      window.addEventListener('storage', e => { if (e.key === LOG_LOCAL_KEY || e.key === STU_LOCAL_KEY) { loadLocalLogs(); scheduleRender(); } });
-      attachCloudLogs();
-      setInterval(() => { if (logsOpen) { renderStudentList(); renderStats(); } }, 15000);
-      updateLogsConn();
-    }
-
-    function loadLocalLogs() {
-      try { JSON.parse(localStorage.getItem(LOG_LOCAL_KEY) || '[]').forEach(e => ingestEvent(e, true)); } catch (e) {}
-      try { Object.values(JSON.parse(localStorage.getItem(STU_LOCAL_KEY) || '{}')).forEach(mergeStudent); } catch (e) {}
-    }
-
-    function attachCloudLogs() {
-      if (cloudLogsAttached || typeof firebase === 'undefined' || !firebase.apps.length || !isCloudConnected) { updateLogsConn(); return; }
-      cloudLogsAttached = true;
-      const db = firebase.database();
-      db.ref('testpad_logs').limitToLast(400).on('child_added', snap => { const e = snap.val(); if (e) { ingestEvent(e); scheduleRender(); } });
-      db.ref('testpad_students').on('value', snap => { Object.values(snap.val() || {}).forEach(mergeStudent); scheduleRender(); });
-      updateLogsConn();
-    }
-
-    function updateLogsConn() {
-      const el = document.getElementById('logsConn');
-      if (!el) return;
-      if (cloudLogsAttached) { el.className = 'px-2 py-0.5 rounded text-[10px] font-bold border bg-emerald-950 text-emerald-400 border-emerald-800'; el.innerText = 'Cloud live · all devices'; }
-      else { el.className = 'px-2 py-0.5 rounded text-[10px] font-bold border bg-yellow-950 text-yellow-400 border-yellow-800'; el.innerText = 'Local mode · this browser only'; }
-    }
-
-    function mergeStudent(st) {
-      if (!st || !st.roll) return;
-      const key = st.key || stuKey(st.roll);
-      st.key = key; st.best = st.best || {}; st.code = st.code || {}; st.attempts = st.attempts || {};
-      const cur = students[key];
-      if (!cur || (st.lastSeen || 0) >= (cur.lastSeen || 0)) students[key] = st;
-    }
-
-    function ingestEvent(e, silent) {
-      if (!e || !e.id || logIds.has(e.id)) return;
-      logIds.add(e.id); logEvents.push(e);
-      const key = stuKey(e.roll);
-      if (!students[key]) students[key] = { key, name: e.name, roll: e.roll, lastSeen: e.ts, best: {}, code: {}, attempts: {} };
-      else if ((students[key].lastSeen || 0) < e.ts) students[key].lastSeen = e.ts;
-      if (!silent && e.ts >= pageLoadTs - 2000) {
-        if (!logsOpen && (e.type === 'submit' || e.type === 'login')) {
-          unreadCount++; updateLogsBadge();
-          showToast(e.type === 'login' ? `${e.name} (${e.roll}) signed in` : `${e.name} submitted Q${e.qNo}: ${e.passed}/${e.total} passed`, e.type === 'submit' && e.passed === e.total ? 'success' : 'info');
-        }
-      }
-    }
-
-    function updateLogsBadge() {
-      const b = document.getElementById('logsBadge');
-      if (!b) return;
-      b.innerText = unreadCount > 99 ? '99+' : unreadCount;
-      if (unreadCount > 0) { b.classList.remove('hidden'); b.classList.add('inline-flex'); b.classList.remove('animate-pop-in'); void b.offsetWidth; b.classList.add('animate-pop-in'); }
-      else { b.classList.add('hidden'); b.classList.remove('inline-flex'); }
-    }
-
-    function scheduleRender() {
-      if (!logsOpen || renderQueued) return;
-      renderQueued = true;
-      requestAnimationFrame(() => { renderQueued = false; renderLogs(); });
-    }
-
-    function openLogs() {
-      const p = document.getElementById('logsPanel');
-      p.classList.remove('hidden'); p.classList.add('flex', 'panel-in');
-      logsOpen = true; unreadCount = 0; updateLogsBadge(); updateLogsConn();
-      renderLogs();
-    }
-    function closeLogs() {
-      const p = document.getElementById('logsPanel');
-      p.classList.add('hidden'); p.classList.remove('flex', 'panel-in'); logsOpen = false;
-    }
-
-    function selectStudent(key) {
-      selStudent = key; selEventId = null; detailQ = null;
-      renderLogs();
-    }
-    function selectEvent(id) {
-      selEventId = id; detailQ = null;
-      const e = logEvents.find(x => x.id === id);
-      if (e) selStudent = selStudent || null;
-      renderFeed(); renderDetail();
-    }
-    function setFeedFilter(f) { feedFilter = f; renderFeed(); renderFilters(); }
-    function pickDetailQ(qid) { detailQ = qid; selEventId = null; renderFeed(); renderDetail(); }
-
-    function renderLogs() { renderStats(); renderFilters(); renderStudentList(); renderFeed(); renderDetail(); }
-
-    function renderStats() {
-      const el = document.getElementById('logsStats'); if (!el) return;
-      const list = Object.values(students);
-      const online = list.filter(isOnline).length;
-      const subs = logEvents.filter(e => e.type === 'submit').length;
-      const runs = logEvents.filter(e => e.type === 'run' || e.type === 'custom_run').length;
-      const chip = (icon, label, val, cls) => `<span class="px-2.5 py-1 rounded-md border text-[11px] ${cls}"><i class="fa-solid ${icon} mr-1"></i>${label} <strong>${val}</strong></span>`;
-      el.innerHTML = chip('fa-users', 'Students', list.length, 'bg-slate-800 border-slate-700 text-slate-300')
-        + chip('fa-circle', 'Online', online, 'bg-emerald-950 border-emerald-800 text-emerald-400')
-        + chip('fa-cloud-arrow-up', 'Submissions', subs, 'bg-amber-950 border-amber-800 text-amber-300')
-        + chip('fa-play', 'Runs', runs, 'bg-slate-800 border-slate-700 text-slate-300');
-    }
-
-    function renderFilters() {
-      const el = document.getElementById('feedFilters'); if (!el) return;
-      const fs = [['all', 'All'], ['submit', 'Submissions'], ['run', 'Runs'], ['login', 'Sign-ins'], ['error', 'Errors']];
-      el.innerHTML = fs.map(([k, l]) => `<button onclick="setFeedFilter('${k}')" class="px-2.5 py-1 rounded-md border transition ${feedFilter === k ? 'bg-amber-600 text-slate-950 border-amber-500 font-bold' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'}">${l}</button>`).join('');
-      const c = document.getElementById('feedClear'); if (c) c.classList.toggle('hidden', !selStudent);
-    }
-
-    function qCount() { return Math.max(questionsStore.length, 1); }
-
-    function renderStudentList() {
-      const el = document.getElementById('studentList'); if (!el) return;
-      const term = (document.getElementById('stuSearch').value || '').toLowerCase();
-      const list = Object.values(students)
-        .filter(st => !term || (st.name || '').toLowerCase().includes(term) || (st.roll || '').toLowerCase().includes(term))
-        .sort((a, b) => (isOnline(b) - isOnline(a)) || ((b.lastSeen || 0) - (a.lastSeen || 0)));
-      if (!list.length) { el.innerHTML = `<div class="p-6 text-center text-slate-500 text-xs"><i class="fa-solid fa-user-clock text-2xl mb-2 block text-slate-600"></i>No students yet.<br>They appear here the moment someone signs in.</div>`; return; }
-      el.innerHTML = list.map(st => {
-        const on = isOnline(st);
-        const solved = Object.values(st.best).filter(b => b.pct === 100).length;
-        const dots = questionsStore.map(q => { const b = st.best[q.id]; const c = !b ? 'bg-slate-700' : b.pct === 100 ? 'bg-emerald-400' : b.pct > 0 ? 'bg-amber-400' : 'bg-rose-400'; return `<span title="Q${esc(q.srNo)}${b ? ': ' + b.passed + '/' + b.total : ''}" class="w-2.5 h-2.5 rounded-sm ${c}"></span>`; }).join('');
-        return `<div onclick="selectStudent('${esc(st.key)}')" class="stu-row animate-pop-in p-3 rounded-lg border ${selStudent === st.key ? 'sel border-amber-500' : 'border-slate-800 bg-slate-950/60'}">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center space-x-2 min-w-0">
-              <span class="w-7 h-7 rounded-full bg-amber-900/60 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">${esc((st.name || '?').charAt(0).toUpperCase())}</span>
-              <div class="min-w-0"><p class="text-slate-100 font-semibold truncate">${esc(st.name)}</p><p class="text-[10px] text-slate-500 font-mono truncate">${esc(st.roll)}</p></div>
-            </div>
-            <span class="flex items-center text-[10px] ${on ? 'text-emerald-400' : 'text-slate-500'}"><span class="w-2 h-2 rounded-full mr-1 ${on ? 'bg-emerald-400 live-dot' : 'bg-slate-600'}"></span>${on ? 'Online' : (st.lastSeen ? ago(st.lastSeen) : 'Offline')}</span>
-          </div>
-          <div class="flex items-center justify-between mt-2.5">
-            <div class="flex gap-1">${dots}</div>
-            <span class="text-[10px] text-slate-400">${solved}/${qCount()} solved${st.currentQ ? ' · on Q' + esc(st.currentQ) : ''}</span>
-          </div>
-        </div>`;
-      }).join('');
-    }
-
-    function describe(e) {
-      const q = 'Q' + esc(e.qNo);
-      switch (e.type) {
-        case 'login': return ['fa-right-to-bracket', 'text-sky-400', 'signed in'];
-        case 'logout': return ['fa-right-from-bracket', 'text-slate-400', 'signed out'];
-        case 'question_open': return ['fa-eye', 'text-slate-400', `opened ${q} — ${esc(e.qTitle)}`];
-        case 'run': return e.compileFailed
-          ? ['fa-bug', 'text-rose-400', `ran ${q} samples — <span class="text-rose-400">compile error</span>`]
-          : ['fa-play', e.passed === e.total ? 'text-emerald-400' : 'text-amber-400', `ran ${q} samples — <strong>${e.passed}/${e.total}</strong> passed`];
-        case 'custom_run': return ['fa-keyboard', 'text-slate-300', `ran ${q} with custom input <span class="font-mono text-slate-400">${esc((e.stdin || '').slice(0, 40))}</span>`];
-        case 'submit': return e.compileFailed
-          ? ['fa-cloud-arrow-up', 'text-rose-400', `submitted ${q} — <span class="text-rose-400">compile error</span> (0/${e.total})`]
-          : ['fa-cloud-arrow-up', e.passed === e.total ? 'text-emerald-400' : 'text-amber-400', `submitted ${q} — <strong>${e.passed}/${e.total}</strong> hidden cases passed (${e.pct}%)`];
-        case 'judge_error': return ['fa-triangle-exclamation', 'text-rose-400', `judge error: ${esc(e.message)}`];
-        default: return ['fa-circle', 'text-slate-500', esc(e.type)];
-      }
-    }
-
-    function eventMatches(e) {
-      if (selStudent && stuKey(e.roll) !== selStudent) return false;
-      if (feedFilter === 'all') return true;
-      if (feedFilter === 'submit') return e.type === 'submit';
-      if (feedFilter === 'run') return e.type === 'run' || e.type === 'custom_run';
-      if (feedFilter === 'login') return e.type === 'login' || e.type === 'logout';
-      if (feedFilter === 'error') return e.type === 'judge_error' || e.compileFailed;
-      return true;
-    }
-
-    function renderFeed() {
-      const el = document.getElementById('logFeed'); if (!el) return;
-      const list = logEvents.filter(eventMatches).sort((a, b) => b.ts - a.ts).slice(0, 250);
-      if (!list.length) { el.innerHTML = `<div class="p-10 text-center text-slate-500 text-xs"><i class="fa-solid fa-wave-square text-2xl mb-2 block text-slate-600"></i>Waiting for student activity…</div>`; return; }
-      el.innerHTML = list.map(e => {
-        const [ic, col, txt] = describe(e);
-        const isNew = !renderedIds.has(e.id); renderedIds.add(e.id);
-        return `<div onclick="selectEvent('${esc(e.id)}')" class="log-row px-4 py-2.5 flex items-start space-x-3 ${isNew && e.ts >= pageLoadTs ? 'animate-slide-up flash-new' : ''} ${selEventId === e.id ? 'sel' : ''}">
-          <span class="text-[10px] text-slate-500 font-mono w-16 shrink-0 pt-0.5">${fmtTime(e.ts)}</span>
-          <i class="fa-solid ${ic} ${col} text-[11px] pt-1 w-4 text-center"></i>
-          <div class="min-w-0 flex-1"><p class="text-slate-300 leading-snug"><span class="text-slate-100 font-semibold">${esc(e.name)}</span> <span class="text-slate-500 font-mono text-[10px]">${esc(e.roll)}</span> ${txt}</p></div>
-          ${e.code ? '<i class="fa-solid fa-code text-slate-600 text-[10px] pt-1" title="Includes code"></i>' : ''}
-        </div>`;
-      }).join('');
-    }
-
-    function verdictChips(e) {
-      if (!e.verdicts || !e.verdicts.length) return '';
-      const L = { AC: 'PASS', WA: 'WRONG', CE: 'COMPILE', TLE: 'TLE', RE: 'RUNTIME', IE: 'JUDGE' };
-      return `<div class="grid grid-cols-5 gap-1.5 mt-2">${e.verdicts.map((v, i) => `<span class="text-center text-[10px] font-mono font-bold py-1 rounded border animate-pop-in ${v === 'AC' ? 'bg-emerald-950 text-emerald-400 border-emerald-800' : 'bg-rose-950 text-rose-400 border-rose-800'}" style="animation-delay:${i * 0.05}s">#${i + 1} ${L[v] || v}</span>`).join('')}</div>`;
-    }
-
-    function renderDetail() {
-      const el = document.getElementById('logDetail'); if (!el) return;
-      const ev = selEventId ? logEvents.find(x => x.id === selEventId) : null;
-      const key = ev ? stuKey(ev.roll) : selStudent;
-      const st = key ? students[key] : null;
-      if (!ev && !st) { el.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center text-slate-500 p-8"><i class="fa-solid fa-hand-pointer text-3xl mb-3 text-slate-600"></i><p>Select a student or an activity row to see the code they entered and their test-case results.</p></div>`; return; }
-
-      let html = `<div class="animate-slide-up">`;
-      html += `<div class="flex items-center justify-between pb-3 border-b border-slate-800"><div><p class="text-sm font-bold text-slate-100">${esc(st ? st.name : ev.name)}</p><p class="text-[11px] text-slate-500 font-mono">${esc(st ? st.roll : ev.roll)}</p></div>${st ? `<div class="text-right text-[11px] text-slate-400">Runs <strong class="text-slate-200">${st.runs || 0}</strong> · Submits <strong class="text-slate-200">${st.submits || 0}</strong></div>` : ''}</div>`;
-
-      if (st) {
-        html += `<p class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mt-3 mb-1.5">Hidden test cases passed (best attempt)</p><div class="grid grid-cols-5 gap-1.5">`;
-        html += questionsStore.map(q => {
-          const b = st.best[q.id]; const cls = !b ? 'bg-slate-900 border-slate-800 text-slate-500' : b.pct === 100 ? 'bg-emerald-950 border-emerald-800 text-emerald-400' : b.pct > 0 ? 'bg-amber-950 border-amber-800 text-amber-300' : 'bg-rose-950 border-rose-800 text-rose-400';
-          return `<button onclick="pickDetailQ('${esc(q.id)}')" class="py-1.5 rounded border text-center transition hover:scale-105 ${cls} ${detailQ === q.id ? 'ring-2 ring-amber-400' : ''}"><span class="block text-[10px] font-bold">Q${esc(q.srNo)}</span><span class="block text-[10px] font-mono">${b ? b.passed + '/' + b.total : '—'}</span></button>`;
-        }).join('');
-        html += `</div>`;
-      }
-
-      if (ev) {
-        const [ic, col, txt] = describe(ev);
-        html += `<div class="mt-4 p-3 rounded-lg border border-slate-800 bg-slate-950/70"><p class="text-[10px] text-slate-500 mb-1">${new Date(ev.ts).toLocaleString()}</p><p class="text-slate-200"><i class="fa-solid ${ic} ${col} mr-1.5"></i>${txt}</p>`;
-        if (ev.type === 'submit' || ev.type === 'run') {
-          html += `<div class="mt-2 flex items-center space-x-4"><div><span class="text-2xl font-black ${ev.passed === ev.total ? 'text-emerald-400' : 'text-amber-400'}">${ev.passed}/${ev.total}</span><span class="text-[10px] text-slate-500 ml-1.5">test cases passed</span></div>${ev.runtimeMs ? `<span class="text-[10px] text-slate-500">${ev.runtimeMs} ms</span>` : ''}${ev.lang ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">${esc(ev.lang)}</span>` : ''}</div>`;
-          html += verdictChips(ev);
-        }
-        if (ev.type === 'custom_run') html += `<p class="text-[10px] text-slate-500 mt-2">stdin</p><pre class="p-2 bg-slate-900 rounded text-slate-300 font-mono whitespace-pre-wrap">${esc(ev.stdin)}</pre><p class="text-[10px] text-slate-500 mt-2">stdout</p><pre class="p-2 bg-slate-900 rounded text-emerald-300 font-mono whitespace-pre-wrap">${esc(ev.stdout)}</pre>`;
-        if (ev.compileError) html += `<p class="text-[10px] text-rose-400 mt-2 font-semibold">Compiler output</p><pre class="p-2 bg-rose-950/40 border border-rose-900 rounded text-rose-300 font-mono whitespace-pre-wrap max-h-40 overflow-auto">${esc(ev.compileError)}</pre>`;
-        html += `</div>`;
-        if (ev.code) html += codeBlock(`Code entered — Q${esc(ev.qNo)}`, ev.code, ev.lang);
-      } else if (st) {
-        const qid = detailQ || (st.currentQ ? (questionsStore.find(q => String(q.srNo) === String(st.currentQ)) || {}).id : null);
-        const c = qid && st.code[qid];
-        const q = questionsStore.find(x => x.id === qid);
-        if (c) html += codeBlock(`Latest code — Q${esc(q ? q.srNo : '')}`, c.code, c.lang, c.ts);
-        else html += `<p class="mt-4 text-slate-500 text-center">${qid ? 'No code run or submitted for this question yet.' : 'Pick a question above to see their latest code.'}</p>`;
-      }
-      el.innerHTML = html + `</div>`;
-    }
-
-    function codeBlock(title, code, lang, ts) {
-      return `<div class="mt-4"><div class="flex items-center justify-between mb-1.5"><p class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">${title}</p><span class="text-[10px] text-slate-500">${lang ? esc(lang) : ''}${ts ? ' · ' + fmtTime(ts) : ''}</span></div><pre class="p-3 bg-slate-950 border border-slate-800 rounded-lg text-[11px] text-emerald-200 font-mono whitespace-pre overflow-auto max-h-[26rem]">${esc(code)}</pre></div>`;
-    }
-
-    function exportLogsCsv() {
-      if (!logEvents.length) { showToast('No activity to export yet.', 'info'); return; }
-      const safe = v => { let t = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
-      const head = ['time', 'name', 'student_id', 'event', 'question', 'language', 'passed', 'total', 'verdicts', 'code'];
-      const rows = logEvents.slice().sort((a, b) => a.ts - b.ts).map(e => [new Date(e.ts).toISOString(), e.name, e.roll, e.type, e.qNo, e.lang, e.passed, e.total, (e.verdicts || []).join(' '), e.code].map(safe).join(','));
-      const blob = new Blob([head.join(',') + '\n' + rows.join('\n')], { type: 'text/csv' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'student-activity.csv';
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
-      showToast('Exported student-activity.csv', 'success');
-    }
-
-    function clearAllLogs() {
-      if (!confirm('Delete ALL student activity logs and progress (this device and the cloud database)?')) return;
-      localStorage.removeItem(LOG_LOCAL_KEY); localStorage.removeItem(STU_LOCAL_KEY);
-      Object.keys(localStorage).filter(k => k.startsWith('tp_state_')).forEach(k => localStorage.removeItem(k));
-      logEvents.length = 0; logIds.clear(); renderedIds.clear(); students = {}; selStudent = null; selEventId = null; detailQ = null;
-      try { if (cloudLogsAttached) { firebase.database().ref('testpad_logs').remove(); firebase.database().ref('testpad_students').remove(); } } catch (e) {}
-      renderLogs(); showToast('All activity logs cleared.', 'info');
-    }
-
-    function exportFirebaseConfigJson() {
-      const cfg = localStorage.getItem('testpad_firebase_config');
-      if (!cfg) { showToast('Connect Firebase first (paste your databaseURL above).', 'error'); return; }
-      const blob = new Blob([JSON.stringify(JSON.parse(cfg), null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'firebase-config.json';
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
-      showToast('Downloaded firebase-config.json — upload it next to index.html on Netlify.', 'success');
     }
   </script>
 </body>
