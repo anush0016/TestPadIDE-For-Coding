@@ -290,24 +290,21 @@
           <span>TestPad<span class="text-white font-medium">IDE</span></span>
         </div>
         <span class="text-slate-700 hidden sm:inline">|</span>
-        <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-800 rounded uppercase tracking-wider">C Judge</span>
+        <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-800 rounded uppercase tracking-wider">C EXAM</span>
 
-        <!-- Topic Filter Dropdown -->
-        <div class="relative flex items-center">
-          <select id="topicSelector" onchange="filterByTopic()"
-            class="bg-emerald-950/60 text-xs font-bold text-emerald-300 border border-emerald-700/70 rounded-md pl-3 pr-8 py-1.5 appearance-none focus:outline-none focus:border-emerald-400 cursor-pointer transition hover:border-emerald-500"
-            aria-label="Filter by Topic">
-          </select>
-          <i class="fa-solid fa-chevron-down absolute right-2.5 text-[10px] text-emerald-400 pointer-events-none"></i>
-        </div>
-
-        <!-- Question Selector -->
-        <div class="relative flex items-center">
-          <select id="questionSelector" onchange="loadSelectedQuestion()"
-            class="bg-slate-950 text-xs font-semibold text-slate-200 border border-slate-700 rounded-md pl-3 pr-8 py-1.5 appearance-none focus:outline-none focus:border-emerald-500 cursor-pointer max-w-xs transition hover:border-slate-600"
-            aria-label="Select Question">
-          </select>
-          <i class="fa-solid fa-chevron-down absolute right-2.5 text-[10px] text-slate-400 pointer-events-none"></i>
+        <!-- Topics Menu Dropdown (shows ONLY topics; clicking a topic filters Q-List) -->
+        <div class="relative" id="topicMenuWrapper">
+          <button type="button" id="topicMenuBtn" onclick="toggleTopicMenu(event)"
+            class="flex items-center space-x-2 bg-slate-950 hover:bg-slate-800 text-xs font-bold text-emerald-300 border border-emerald-700/70 hover:border-emerald-500 rounded-md px-3 py-1.5 transition focus:outline-none focus:ring-2 focus:ring-emerald-500/40 cursor-pointer"
+            aria-haspopup="true" aria-expanded="false">
+            <i class="fa-solid fa-layer-group text-emerald-400 text-[11px]"></i>
+            <span id="activeTopicLabel">Topics</span>
+            <i id="topicMenuChevron" class="fa-solid fa-chevron-down text-[10px] text-emerald-400 transition-transform duration-200"></i>
+          </button>
+          <div id="topicMenuDropdown"
+            class="hidden absolute left-0 mt-1.5 w-64 bg-slate-900 border border-slate-700 rounded-lg shadow-2xl py-1.5 z-50 animate-pop-in"
+            role="menu" aria-label="Topics Menu">
+          </div>
         </div>
 
         <span id="headerDifficultyBadge" class="px-2 py-0.5 text-xs font-semibold bg-emerald-950 text-emerald-400 border border-emerald-800 rounded-full transition-all">Easy</span>
@@ -2464,9 +2461,34 @@
       syncLatestQuestions();
     }
 
+    function toggleTopicMenu(e) {
+      if (e) e.stopPropagation();
+      const dd = document.getElementById('topicMenuDropdown');
+      const btn = document.getElementById('topicMenuBtn');
+      const chev = document.getElementById('topicMenuChevron');
+      if (!dd) return;
+      const isHidden = dd.classList.contains('hidden');
+      dd.classList.toggle('hidden', !isHidden);
+      if (btn) btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      if (chev) chev.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('topicMenuWrapper');
+      const dd = document.getElementById('topicMenuDropdown');
+      const chev = document.getElementById('topicMenuChevron');
+      const btn = document.getElementById('topicMenuBtn');
+      if (wrap && dd && !wrap.contains(e.target)) {
+        dd.classList.add('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (chev) chev.style.transform = 'rotate(0deg)';
+      }
+    });
+
     function populateTopics() {
-      const sel = document.getElementById('topicSelector');
-      if (!sel) return;
+      const dd = document.getElementById('topicMenuDropdown');
+      const label = document.getElementById('activeTopicLabel');
+      if (!dd) return;
       const counts = new Map();
       questionsStore.forEach(q => {
         const t = q.topic || 'CAT-1 Basics & Operators';
@@ -2476,34 +2498,58 @@
       if (activeTopic !== 'ALL' && !counts.has(activeTopic) && topics.length > 0) {
         activeTopic = topics[0];
       }
-      sel.innerHTML = '';
-      topics.forEach(t => {
-        const o = document.createElement('option');
-        o.value = t;
-        o.innerText = `${t} (${counts.get(t)})`;
-        if (t === activeTopic) o.selected = true;
-        sel.appendChild(o);
-      });
+
+      if (label) {
+        label.innerText = activeTopic === 'ALL'
+          ? `All Topics (${questionsStore.length})`
+          : `${activeTopic} (${counts.get(activeTopic) || 0})`;
+      }
+
+      dd.innerHTML = `<div class="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-800 mb-1">Select Topic</div>`;
+
+      const addTopicItem = (value, text, count) => {
+        const isSel = activeTopic === value;
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.setAttribute('role', 'menuitem');
+        item.className = `w-full text-left px-3 py-2 text-xs flex items-center justify-between transition ${isSel ? 'bg-emerald-950/80 text-emerald-300 font-bold' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`;
+        item.innerHTML = `<span class="flex items-center space-x-2">
+            <i class="fa-solid ${isSel ? 'fa-check text-emerald-400' : 'fa-folder text-slate-500'} text-[11px] w-3.5"></i>
+            <span>${text}</span>
+          </span>
+          <span class="px-1.5 py-0.5 text-[10px] rounded font-mono ${isSel ? 'bg-emerald-900 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${count}</span>`;
+        item.onclick = () => selectTopic(value);
+        dd.appendChild(item);
+      };
+
+      topics.forEach(t => addTopicItem(t, t, counts.get(t)));
       if (topics.length > 1) {
-        const allOpt = document.createElement('option');
-        allOpt.value = 'ALL';
-        allOpt.innerText = `All Topics (${questionsStore.length})`;
-        if (activeTopic === 'ALL') allOpt.selected = true;
-        sel.appendChild(allOpt);
+        addTopicItem('ALL', 'All Topics', questionsStore.length);
       }
     }
 
-    function filterByTopic() {
-      const sel = document.getElementById('topicSelector');
-      activeTopic = sel.value;
+    function selectTopic(topic) {
+      activeTopic = topic;
+      const dd = document.getElementById('topicMenuDropdown');
+      const chev = document.getElementById('topicMenuChevron');
+      const btn = document.getElementById('topicMenuBtn');
+      if (dd) dd.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (chev) chev.style.transform = 'rotate(0deg)';
+
       const filtered = getFilteredQuestions();
       if (filtered.length > 0) {
         activeQuestionId = filtered[0].id;
       }
+      populateTopics();
       renderNavRail();
       populateSelector();
       loadSelectedQuestion();
-      showToast(`Topic switched: ${activeTopic === 'ALL' ? 'All Topics' : activeTopic} (${filtered.length} questions)`, "info");
+      showToast(`Topic: ${activeTopic === 'ALL' ? 'All Topics' : activeTopic} (${filtered.length} questions)`, "info");
+    }
+
+    function filterByTopic() {
+      selectTopic(activeTopic);
     }
 
     function renderNavRail() {
@@ -2543,12 +2589,14 @@
 
     function jumpToQuestion(id) {
       activeQuestionId = id;
-      document.getElementById('questionSelector').value = id;
+      const sel = document.getElementById('questionSelector');
+      if (sel) sel.value = id;
       loadSelectedQuestion();
     }
 
     function populateSelector() {
       const sel = document.getElementById('questionSelector');
+      if (!sel) return;
       sel.innerHTML = '';
       const filtered = getFilteredQuestions();
       filtered.forEach((q, i) => {
@@ -2564,7 +2612,9 @@
       const sel = document.getElementById('questionSelector');
       const filtered = getFilteredQuestions();
       const pool = filtered.length > 0 ? filtered : questionsStore;
-      activeQuestionId = sel.value || pool[0].id;
+      if (!activeQuestionId || !pool.some(x => x.id === activeQuestionId)) {
+        activeQuestionId = (sel && sel.value) || pool[0].id;
+      }
       const q = pool.find(x => x.id === activeQuestionId) || pool[0];
       activeQuestionId = q.id;
 
